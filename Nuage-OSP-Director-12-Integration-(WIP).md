@@ -237,7 +237,8 @@ For Virtual deployment, need to add --libvirt-type parameter as:
 
 **openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml -e /home/stack/templates/neutron-sriov.yaml --ntp-server _ntp-server_**
 
-where: neutron-nuage-config.yaml is Controller specific parameter values   
+where:   
+neutron-nuage-config.yaml is Controller specific parameter values   
 nova-nuage-config.yaml is Compute specific parameter values   
 neutron-sriov.config is SR-IOV specific parameter values   
 docker-insecure-registry.yaml is IP and Port for Insecure Registry parameter   
@@ -292,7 +293,7 @@ parameter_defaults:
     priority: 10
     access_log_format: '%a %l %u %t \"%r\" %>s %b \"%%{}{Referer}i\" \"%%{}{User-Agent}i\"'
     aliases: [{'alias': '%{root_url}/static/nuage', 'path': '/usr/lib/python2.7/site-packages/nuage_horizon/static'}, {'alias': '%{root_url}/static', 'path': '/usr/share/openstack-dashboard/static'}]
-directories: [{'path': '/usr/lib/python2.7/site-packages/nuage_horizon', 'options': ['FollowSymLinks'], 'allow_override': ['None'], 'require': 'all granted'}]
+    directories: [{'path': '/usr/lib/python2.7/site-packages/nuage_horizon', 'options': ['FollowSymLinks'], 'allow_override': ['None'], 'require': 'all granted'}]
 ```
 
 
@@ -312,7 +313,7 @@ parameter_defaults:
   NovaComputeLibvirtType: 'kvm'
   NovaIPv6: False
   NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
-NuageNovaApiEndpoint: 'internalURL'
+  NuageNovaApiEndpoint: 'internalURL'
 ```
 
 
@@ -332,7 +333,7 @@ parameter_defaults:
   NovaComputeLibvirtType: 'qemu'
   NovaIPv6: False
   NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
-NuageNovaApiEndpoint: 'internalURL'
+  NuageNovaApiEndpoint: 'internalURL'
 ```
 
 
@@ -353,7 +354,7 @@ parameter_defaults:
   NeutronPhysicalDevMappings: "datacentre:eno2,physnet2:eno3"
 
   # Number of VFs that needs to be configured for a physical interface
-NeutronSriovNumVFs: "eno2:5,eno3:7"
+  NeutronSriovNumVFs: "eno2:5,eno3:7"
 ```
 
 
