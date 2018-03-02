@@ -19,8 +19,7 @@ For OSP Director 12, few changes are required, both for the overcloud-full.qcow2
 
 ## Undercloud codebase changes
 
-Heat, Horizon and SR-IOV require some code to be present in tripleo-heat-templates.
-All the manual changes required are provided in the diff at this [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/tripleo-heat-templates-diff/diff_OSPD-12). This contains the diff_OSPD-12 file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/tripleo-heat-templates-diff/README.md)
+As part of Nuage Integration we set horizon parameter vhost_extra_params, which is hard coded in tripleo-heat-templates and being overwriting our value. The fix for this is upstreamed at [this review](https://review.openstack.org/#/c/545636/). This change is not in OSP-Director 12 yet.
 
 ## Overcloud image changes
 
@@ -48,23 +47,27 @@ The installation of packages and un-installation of OVS can be done via this [sc
 
 Since the files required for configuring nova-patch and heat-plugin are not in the OSP-Director codebase the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/stopgap-script/nuage_overcloud_full_patch_12.py). Copy the directory containing the 12_files and the script at [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/ML2-SRIOV/image-patching/stopgap-script)
 
-
 ## Changes to openstack-tripleo-heat-templates
 
 Some of the generic neutron.conf and nova.conf parameters need to be configured in the heat templates. Also, the metadata agent needs to be configured. The values of these parameters are dependent on the configuration of Nuage VSP. The "Sample Templates" section contains some 'probable' values for these parameters in files neutron-nuage-config.yaml and nova-nuage-config.yaml.
 
 
-
-## Neutron Metadata configuration and VRS configuration
-
-A new puppet module is needed to create and populate the metadata agent config file and the VRS configuration in /etc/default/openvswitch. nuage-metadata-agent module will be included in Nuage-puppet-modules, along with other required Nuage packages. The section "Modification of overcloud-full image" mentions the steps for including Nuage-puppet-modules in the overcloud-full image used for Overcloud deployment.
-
-
 # Deployment steps
+
+## Deploy undercloud
+
+The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps before the `openstack overcloud deploy` command.
+
+## Updating Undercloud codebase
+
+The upstream changes that are not in OSP Director 12 yet, need to be applied to the undercloud codebase. These changes are provided in the diff file at [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/tripleo-heat-templates-diff/diff_OSPD-12). This contains the diff_OSPD-12 file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/tripleo-heat-templates-diff/README.md)
 
 ## Modify overcloud-full.qcow2 to include Nuage components
 
-The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. The script syntax is: `python nuage_overcloud_full_patch_12.py --RhelUserName='<value>' --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --RhelPool='<value>' --ImageName='<value>'  --Version=12`
+The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. 
+
+The script syntax is:    
+`python nuage_overcloud_full_patch_12.py --RhelUserName='<value>' --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --RhelPool='<value>' --ImageName='<value>'  --Version=12`
 
 This script takes in following input parameters:   
 RhelUserName: User name for the RHEL subscription   
