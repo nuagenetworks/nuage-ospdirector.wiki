@@ -15,26 +15,20 @@ The OSP Director also allows partners to build their own custom container images
 
 # Integration of Nuage VSP with OSP Director
 
-The integration of Nuage VSP with OSP Director involves the following steps:
-
-## OSP Director 12
-
 For OSP Director 12, few changes are required, both for the overcloud-full.qcow2 image and the undercloud codebase as well. These changes are mentioned below and have been separated out in terms of being patched by the script or to be done manually based on the diff provided.
 
-### Changes taken care of by image patching script
-
-The changes required to modify heat.conf for Nuage Heat Plugin, is upstreamed at [this review](https://review.openstack.org/#/c/536628/). This review contains new code in manifests/heat directory with the associated tests and custom resources. ID: https://review.openstack.org/#/c/536628/. This change is not in OSP-Director 12 yet. The patching script mentioned below will take care of this change.
-
-The changes required to include the puppet class to modify nova.conf for Nuage Nova Extensions Plugin, change is proposed and it is at [this review](https://review.openstack.org/#/c/544785/). This review contains new code in manifests/nova directory with the associated tests and custom resources. ID: https://review.openstack.org/#/c/544785/. This change is not in OSP-Director 12 yet. The patching script mentioned below will take care of this change.
-
-
-### Changes that need to be done manually on the Undercloud
+## Undercloud codebase changes
 
 Heat, Horizon and SR-IOV require some code to be present in tripleo-heat-templates.
 All the manual changes required are provided in the diff at this [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/tripleo-heat-templates-diff/diff_OSPD-12). This contains the diff_OSPD-12 file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/tripleo-heat-templates-diff/README.md)
 
+## Overcloud image changes
 
-## Modification of overcloud-full image
+The changes required to modify heat.conf for Nuage Heat Plugin, is upstreamed at [this review](https://review.openstack.org/#/c/536628/). This review contains new code in manifests/heat directory with the associated tests and custom resources. ID: https://review.openstack.org/#/c/536628/. This change is not in OSP-Director 12 yet. The patching script mentioned below will take care of this change.
+
+The changes required to nova.conf for Nuage Nova Extensions Plugin, is still being reviewed at [this review](https://review.openstack.org/#/c/544785/). This review contains new code in manifests/nova directory with the associated tests and custom resources. ID: https://review.openstack.org/#/c/544785/. This change is not in OSP-Director 12 yet. The patching script mentioned below will take care of this change.
+
+Additionally, Nuage VRS and metadata agent configuration files need to be created and populated with the required parameters. This can be achieved by a new puppet module, nuage-puppet-modules, that needs to be included on the overcloud image along with other required Nuage packages.
 
 Since the typical deployment scenario of OSP Director assumes that all the packages are installed on the overcloud-full image, we need to patch the overcloud-full image with the following RPMs:
 
@@ -42,7 +36,8 @@ Since the typical deployment scenario of OSP Director assumes that all the packa
 * nuage-openstack-neutronclient
 * nuage-metadata-agent
 * selinux-policy-nuage
-* nuage-puppet-modules-4.0 ([link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/nuage-puppet-modules-4.0.x86_64.rpm))   
+* nuage-puppet-modules-4.0 ([link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/nuage-puppet-modules-4.0.x86_64.rpm)) 
+* nuage-openvswitch (Nuage VRS)  
 
 Also, we need to un-install OVS and Install VRS
 
