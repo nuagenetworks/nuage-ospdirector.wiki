@@ -110,29 +110,39 @@ Run the below commands to build the Nuage docker images
 
 ```
 #For Nuage Heat Engine
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-engine:<release> nuage-heat-engine-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-engine:<release> -f nuage-heat-engine-dockerfile .
 example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 nuage-heat-engine-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 -f nuage-heat-engine-dockerfile .
+
+#For Nuage Heat API
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
+example:
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api:12.0-20180104.2 -f nuage-heat-api-dockerfile .
+
+#For Nuage Heat API-CFN
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+example:
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2 -f nuage-heat-api-cfn-dockerfile .
 
 #For Nuage Horizon
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-horizon:<release> nuage-horizon-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-horizon:<release> -f nuage-horizon-dockerfile .
 example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-horizon:12.0-20180104.2 nuage-horizon-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-horizon:12.0-20180104.2 -f nuage-horizon-dockerfile .
 
 #For Nova API and Nova Metadata because both these services point to the same docker image
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-api:<release> nuage-nova-api-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-api:<release> -f nuage-nova-api-dockerfile .
 example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 nuage-nova-api-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 -f nuage-nova-api-dockerfile .
 
 #For Nova Conductor
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-conductor:<release> nuage-nova-conductor-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-conductor:<release> -f nuage-nova-conductor-dockerfile .
 example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-conductor:12.0-20180104.2 nuage-nova-conductor-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-conductor:12.0-20180104.2 -f nuage-nova-conductor-dockerfile .
 
 #For Nova Scheduler
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-scheduler:<release> nuage-nova-scheduler-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-scheduler:<release> -f nuage-nova-scheduler-dockerfile .
 example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-scheduler:12.0-20180104.2 nuage-nova-scheduler-dockerfile .
+docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-scheduler:12.0-20180104.2 -f nuage-nova-scheduler-dockerfile .
 
 Replace <machine-ip:port> with IP of machine and port on which local registry is listening.   
 For example, if local registry is listening on port 4000 on the machine with IP 0.0.0.0, then it will be 0.0.0.0:4000
@@ -174,6 +184,8 @@ To push the images into local registry run the below commands
 
 ```
 docker push <machine-ip>:port/rhosp12/openstack-nuage-heat-engine:<release>
+docker push <machine-ip:port>/rhosp12/openstack-nuage-heat-api:<release>
+docker push <machine-ip:port>/rhosp12/openstack-nuage-heat-api-cfn:<release>
 docker push <machine-ip>:port/rhosp12/openstack-nuage-horizon:<release> 
 docker push <machine-ip>:port/rhosp12/openstack-nuage-nova-api:<release> 
 docker push <machine-ip>:port/rhosp12/openstack-nuage-nova-conductor:<release> 
@@ -186,6 +198,11 @@ docker push 0.0.0.0:4000/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2
 Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, nova-api, nova-metadata, nova-conductor, nova-scheduler and their config docker images to one in the local registry.
 
 ```
+DockerHeatApiCfnConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
+DockerHeatApiCfnImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
+DockerHeatApiConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+DockerHeatApiImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+DockerHeatConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
 DockerHeatEngineImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 
 DockerHorizonConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
 DockerHorizonImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
