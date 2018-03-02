@@ -19,7 +19,7 @@ For OSP Director 12, few changes are required, both for the overcloud-full.qcow2
 
 ## Undercloud codebase changes
 
-As part of Nuage Integration we set horizon parameter vhost_extra_params, which is hard coded in tripleo-heat-templates and being overwriting our value. The fix for this is upstreamed at [this review](https://review.openstack.org/#/c/545636/). This change is not in OSP-Director 12 yet.
+Heat, Horizon and SR-IOV require some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 12 yet. The patch file will add the missing code to the tripleo-heat-templates.
 
 ## Overcloud image changes
 
@@ -114,7 +114,7 @@ docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-engine:<release> 
 example:
 docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 -f nuage-heat-engine-dockerfile .
 
-#For Nuage Heat API
+#For Nuage Heat API and Heat API Cron because both these services point to the same docker image
 docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
 example:
 docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api:12.0-20180104.2 -f nuage-heat-api-dockerfile .
