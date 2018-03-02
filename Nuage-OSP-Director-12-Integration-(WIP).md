@@ -19,7 +19,7 @@ For OSP Director 12, few changes are required, both for the overcloud-full.qcow2
 
 ## Undercloud codebase changes
 
-Heat, Horizon and SR-IOV require some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 12 yet. The patch file will add the missing code to the tripleo-heat-templates.
+Heat, Horizon and SR-IOV requires some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 12 yet. The patch file will add the missing code to the tripleo-heat-templates.
 
 ## Overcloud image changes
 
