@@ -285,7 +285,7 @@ parameter_defaults:
   NeutronNuageBaseURIVersion: 'v5_0'
   NeutronNuageCMSId: 'a91a28b8-28de-436b-a665-6d08a9346464'
   UseForwardedFor: true
-  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3,,trunk,NuageNetTopology'
+  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3,trunk,NuageNetTopology'
   NeutronDBSyncExtraParams: '--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini --config-file /etc/neutron/plugins/nuage/plugin.ini'
   NeutronTypeDrivers: 'vlan,vxlan,flat'
   NeutronNetworkType: 'vxlan'
@@ -295,7 +295,6 @@ parameter_defaults:
   NeutronTunnelIdRanges: '1:1000'
   NeutronNetworkVLANRanges: 'physnet1:2:100,physnet2:2:100'
   NeutronVniRanges: '1001:2000'
-  MonkeyPatchEnable: true
   NovaPatchConfigMonkeyPatch: true
   NovaPatchConfigMonkeyPatchModules: 'nova.network.neutronv2.api:nuage_nova_extensions.nova.network.neutronv2.api.decorator'
   NovaOVSBridge: 'alubr0'
