@@ -195,7 +195,7 @@ docker push 0.0.0.0:4000/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2
  
 ```
 
-Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, nova-api, nova-metadata, nova-conductor, nova-scheduler and their config docker images to one in the local registry.
+Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon and their config docker images to one in the local registry.
 
 ```
 DockerHeatApiCfnConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
@@ -205,12 +205,7 @@ DockerHeatApiImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.
 DockerHeatConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
 DockerHeatEngineImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 
 DockerHorizonConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
-DockerHorizonImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
-DockerNovaApiImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
-DockerNovaConductorImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-conductor:12.0-20180104.2
-DockerNovaConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
-DockerNovaMetadataImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
-DockerNovaSchedulerImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-scheduler:12.0-20180104.2 
+DockerHorizonImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2 
 ```
 
 
@@ -246,16 +241,15 @@ For OSP Director, tuskar deployment commands are recommended. But as part of Nua
 
 For non-HA overcloud deployment, following command was used for deploying with Nuage:
 
-**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml -e /home/stack/templates/neutron-sriov.yaml --ntp-server _ntp-server_**
+**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
 
 For Virtual deployment, need to add --libvirt-type parameter as:
 
-**openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml -e /home/stack/templates/neutron-sriov.yaml --ntp-server _ntp-server_**
+**openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
 
 where:   
 neutron-nuage-config.yaml is Controller specific parameter values   
-nova-nuage-config.yaml is Compute specific parameter values   
-neutron-sriov.config is SR-IOV specific parameter values   
+nova-nuage-config.yaml is Compute specific parameter values      
 docker-insecure-registry.yaml is IP and Port for Insecure Registry parameter   
 node-info.yaml is Information specifies count and flavor for Controller and Compute nodes.   
 
@@ -285,7 +279,169 @@ parameter_defaults:
   NeutronNuageBaseURIVersion: 'v5_0'
   NeutronNuageCMSId: 'a91a28b8-28de-436b-a665-6d08a9346464'
   UseForwardedFor: true
-  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3,trunk,NuageNetTopology'
+  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3'
+  NeutronDBSyncExtraParams: '--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini --config-file /etc/neutron/plugins/nuage/plugin.ini'
+  NeutronTypeDrivers: 'vlan,vxlan,flat'
+  NeutronNetworkType: 'vxlan'
+  NeutronMechanismDrivers: 'nuage'
+  NeutronPluginExtensions: 'nuage_subnet,nuage_port,port_security'
+  NeutronFlatNetworks: '*'
+  NeutronTunnelIdRanges: ''
+  NeutronNetworkVLANRanges: ''
+  NeutronVniRanges: '1001:2000'
+  NovaPatchConfigMonkeyPatch: false
+  NovaPatchConfigMonkeyPatchModules: ''
+  NovaOVSBridge: 'alubr0'
+  NeutronMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
+  InstanceNameTemplate: 'inst-%08x'
+  HeatEnginePluginDirs: ['/usr/lib/python2.7/site-packages/nuage-heat/']
+  HorizonCustomizationModule: 'nuage_horizon.customization'
+  HorizonVhostExtraParams:
+    add_listen: true
+    priority: 10
+    access_log_format: '%a %l %u %t \"%r\" %>s %b \"%%{}{Referer}i\" \"%%{}{User-Agent}i\"'
+    aliases: [{'alias': '%{root_url}/static/nuage', 'path': '/usr/lib/python2.7/site-packages/nuage_horizon/static'}, {'alias': '%{root_url}/static', 'path': '/usr/share/openstack-dashboard/static'}]
+    directories: [{'path': '/usr/lib/python2.7/site-packages/nuage_horizon', 'options': ['FollowSymLinks'], 'allow_override': ['None'], 'require': 'all granted'}]
+```
+
+
+**nova-nuage-config.yaml for Baremetal Setup**
+
+```
+# A Heat environment file which can be used to enable
+# Nuage backend on the compute, configured via puppet
+resource_registry:
+  OS::TripleO::Services::ComputeNeutronCorePlugin: OS::TripleO::Services::ComputeNeutronCorePluginNuage
+
+parameter_defaults:
+  NuageActiveController: '192.0.2.119'
+  NuageStandbyController: '0.0.0.0'
+  NovaPCIPassthrough: ""
+  NovaOVSBridge: 'alubr0'
+  NovaComputeLibvirtType: 'kvm'
+  NovaIPv6: False
+  NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
+  NuageNovaApiEndpoint: 'internalURL'
+```
+
+
+**nova-nuage-config.yaml for Virtual Setup**
+
+```
+# A Heat environment file which can be used to enable
+# Nuage backend on the compute, configured via puppet
+resource_registry:
+  OS::TripleO::Services::ComputeNeutronCorePlugin: OS::TripleO::Services::ComputeNeutronCorePluginNuage
+
+parameter_defaults:
+  NuageActiveController: '192.0.2.119'
+  NuageStandbyController: '0.0.0.0'
+  NovaPCIPassthrough: ""
+  NovaOVSBridge: 'alubr0'
+  NovaComputeLibvirtType: 'qemu'
+  NovaIPv6: False
+  NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
+  NuageNovaApiEndpoint: 'internalURL'
+```
+
+
+**docker-insecure-registry.yaml**
+
+```
+parameter_defaults:
+  DockerInsecureRegistryAddress: ['0.0.0.0:4000']
+```
+
+**Parameter in docker-insecure-registry.yaml**
+
+```
+DockerInsecureRegistryAddress
+The IP Address and Port of an insecure docker namespace that will be configured in /etc/sysconfig/docker.
+The value can be multiple addresses separated by commas.
+```
+
+**node-info.yaml**
+
+```
+# Compute and Controller count can be set here
+
+parameter_defaults:
+  ControllerCount: 1
+  ComputeCount: 3
+```
+
+
+# Appendix
+
+## ML2 and SRIOV
+
+This feature allows an OpenStack installation to support Single Root I/O Virtualization (SR-IOV)-attached VMs (https://wiki.openstack.org/wiki/SR-IOV-Passthrough-For-Networking) with VSP-managed VMs on the same KVM hypervisor cluster. It provides a Nuage ML2 mechanism driver that coexists with the sriovnicswitch mechanism driver.
+
+Neutron ports attached through SR-IOV are configured by the sriovnicswitch mechanism driver. Neutron ports attached to Nuage VSD-managed networks are configured by the Nuage ML2 mechanism driver.
+
+Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, nova-api, nova-metadata, nova-conductor, nova-scheduler and their config docker images to one in the local registry.
+
+```
+DockerHeatApiCfnConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
+DockerHeatApiCfnImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
+DockerHeatApiConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+DockerHeatApiImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+DockerHeatConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+DockerHeatEngineImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 
+DockerHorizonConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
+DockerHorizonImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
+DockerNovaApiImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
+DockerNovaConductorImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-conductor:12.0-20180104.2
+DockerNovaConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
+DockerNovaMetadataImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
+DockerNovaSchedulerImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-scheduler:12.0-20180104.2
+```
+
+## Overcloud Deploy Commands with SRIOV
+
+### Non-HA
+
+For non-HA overcloud deployment, following command was used for deploying with Nuage:
+
+**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml -e /home/stack/templates/neutron-sriov.yaml --ntp-server _ntp-server_**
+
+For Virtual deployment, need to add --libvirt-type parameter as:
+
+**openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml -e /home/stack/templates/neutron-sriov.yaml --ntp-server _ntp-server_**
+
+where:   
+neutron-nuage-config.yaml is Controller specific parameter values   
+nova-nuage-config.yaml is Compute specific parameter values   
+neutron-sriov.config is SR-IOV specific parameter values   
+docker-insecure-registry.yaml is IP and Port for Insecure Registry parameter   
+node-info.yaml is Information specifies count and flavor for Controller and Compute nodes.   
+
+### Sample Templates
+
+**neutron-nuage-config.yaml**
+
+```
+# A Heat environment file which can be used to enable a
+# a Neutron Nuage backend on the controller, configured via puppet
+resource_registry:
+  OS::TripleO::Services::NeutronDhcpAgent: OS::Heat::None
+  OS::TripleO::Services::NeutronL3Agent: OS::Heat::None
+  OS::TripleO::Services::NeutronMetadataAgent: OS::Heat::None
+  OS::TripleO::Services::NeutronOvsAgent: OS::Heat::None
+  OS::TripleO::Services::ComputeNeutronOvsAgent: OS::Heat::None
+  # Override the NeutronCorePlugin to use Nuage
+  OS::TripleO::Services::NeutronCorePlugin: OS::TripleO::Services::NeutronCorePluginML2Nuage
+
+parameter_defaults:
+  NeutronNuageNetPartitionName: 'Nuage_Partition_12'
+  NeutronNuageVSDIp: '192.0.2.118:8443'
+  NeutronNuageVSDUsername: 'csproot'
+  NeutronNuageVSDPassword: 'csproot'
+  NeutronNuageVSDOrganization: 'csp'
+  NeutronNuageBaseURIVersion: 'v5_0'
+  NeutronNuageCMSId: 'a91a28b8-28de-436b-a665-6d08a9346464'
+  UseForwardedFor: true
+  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3,,trunk,NuageNetTopology'
   NeutronDBSyncExtraParams: '--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini --config-file /etc/neutron/plugins/nuage/plugin.ini'
   NeutronTypeDrivers: 'vlan,vxlan,flat'
   NeutronNetworkType: 'vxlan'
@@ -295,6 +451,7 @@ parameter_defaults:
   NeutronTunnelIdRanges: '1:1000'
   NeutronNetworkVLANRanges: 'physnet1:2:100,physnet2:2:100'
   NeutronVniRanges: '1001:2000'
+  MonkeyPatchEnable: true
   NovaPatchConfigMonkeyPatch: true
   NovaPatchConfigMonkeyPatchModules: 'nova.network.neutronv2.api:nuage_nova_extensions.nova.network.neutronv2.api.decorator'
   NovaOVSBridge: 'alubr0'
@@ -369,30 +526,4 @@ parameter_defaults:
 
   # Number of VFs that needs to be configured for a physical interface
   NeutronSriovNumVFs: "eno2:5,eno3:7"
-```
-
-
-**docker-insecure-registry.yaml**
-
-```
-parameter_defaults:
-  DockerInsecureRegistryAddress: ['0.0.0.0:4000']
-```
-
-**Parameter in docker-insecure-registry.yaml**
-
-```
-DockerInsecureRegistryAddress
-The IP Address and Port of an insecure docker namespace that will be configured in /etc/sysconfig/docker.
-The value can be multiple addresses separated by commas.
-```
-
-**node-info.yaml**
-
-```
-# Compute and Controller count can be set here
-
-parameter_defaults:
-  ControllerCount: 1
-  ComputeCount: 3
 ```
