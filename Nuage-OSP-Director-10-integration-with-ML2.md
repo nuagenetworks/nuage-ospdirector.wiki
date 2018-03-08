@@ -16,7 +16,7 @@ For OSP Director 10.0, multiple changes are required, both for the overcloud-ful
 ## Undercloud codebase changes
 From OSP Director 10.0 firewall rules are added by default. So, for releases Newton and later, tripleo-heat-templates were modified to add firewall rules for VxLAN and Metadata agent and the changes are at [this review](https://review.openstack.org/#/c/462286/). This review contains the changes required to puppet files that enable Nuage specific code. ID: https://review.openstack.org/#/c/462286/. This change is not in OSP-Director 10.0 yet.
 
-Additionally, OpenStack Newton has capability for composable services. Nuage is added as a mechanism driver with ML2 in a separate service to differentiate between Nuage as neutron core plugin and Nuage as mechanism driver when ML2 is the core plugin at [this review](https://review.openstack.org/#/c/492245/). This review contains Nuage mechanism driver as a composable service in tripleo-heat-templates. ID: https://review.openstack.org/#/c/492245/. These changes are not in OSP Director 10.0 as well.
+Additionally, OpenStack Newton has capability for composable services. Nuage is added as a mechanism driver with ML2 in a separate service to differentiate between Nuage as neutron core plugin and Nuage as mechanism driver when ML2 is the core plugin at [this review](https://review.openstack.org/#/c/492245/). This review contains Nuage mechanism driver as a composable service in tripleo-heat-templates. ID: https://review.openstack.org/#/c/492245/. Also, Nuage nova compute components were moved to composable services as well. Moved away from extraconfig parameters and included everything in nova composable services at [this review](https://review.openstack.org/#/c/503136/). This review contains removal of extraconfig parameters and addition of Nuage nova as composable service. ID: https://review.openstack.org/#/c/503136/. These changes are not in OSP Director 10.0 as well.
 
 ## Overcloud image changes
 The changes required to create and modify the plugin.ini file for Nuage in puppet-neutron is upstreamed at [this review](https://review.openstack.org/#/c/483047/). This review contains new code in manifests/plugins directory with the associated tests and custom resources. ID: https://review.openstack.org/#/c/483047/. Also, to include the plugin file as part of neutron-server service, puppet-neutron changes are required and are upstreamed at [this review](https://review.openstack.org/#/c/494011/). ID: https://review.openstack.org/#/c/494011/. These changes are not in OSP-Director 10.0 yet.
@@ -31,7 +31,7 @@ Since the typical deployment scenario of OSP Director assumes that all the packa
 * nuage-nova-extensions  
 * nuage-metadata-agent  
 * selinux-policy-nuage  
-* nuage-puppet-modules-4.0 ( [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/nuage-puppet-modules-4.0.x86_64.rpm) )  
+* nuage-puppet-modules-4.0 ( [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/nuage-puppet-modules-4.0.x86_64.rpm) )  
 * nuage-openvswitch (Nuage VRS)  
 
 Also, we need to un-install OVS and Install Nuage VRS
@@ -47,16 +47,16 @@ Some of the generic neutron.conf and nova.conf parameters need to be configured 
 The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps before the `openstack overcloud deploy` command.  
 
 ## Updating Undercloud codebase
-The upstream changes that are not in OSP Director 10.0 yet, need to be applied to the undercloud codebase. These changes are provided in the diff file at [this link](https://github.com/nuagenetworks/nuage-ospdirector/tree/ML2-SRIOV-VZ/tripleo-heat-templates-diff). This contains the **_diff_OSPD10_** file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV-VZ/tripleo-heat-templates-diff/README.md)
+The upstream changes that are not in OSP Director 10.0 yet, need to be applied to the undercloud codebase. These changes are provided in the diff files at [this link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD10/tripleo-heat-templates-diff). This contains multiple **_diff_OSPD10_** files with differences across multiple openstack-tripleo-heat-templates versions that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/tripleo-heat-templates-diff/README.md)
 
 ## Modification of overcloud-full image   
-The installation of packages and un-installation of OVS can be done via [this script](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/stopgap-script/nuage_overcloud_full_patch_w_ml2.sh).  
-Since the files required to configure plugin.ini, neutron.conf and ml2_conf.ini are not in the OSP Director yet, the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/stopgap-script/nuage_overcloud_full_patch_w_ml2.sh). For the next release this code will be upstreamed.   
+The installation of packages and un-installation of OVS can be done via [this script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/stopgap-script/nuage_overcloud_full_patch_w_ml2.py).  
+Since the files required to configure plugin.ini, neutron.conf and ml2_conf.ini are not in the OSP Director yet, the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/stopgap-script/nuage_overcloud_full_patch_w_ml2.py). For the next release this code will be upstreamed.   
 
-The user will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo, including the RPM nuage-puppet-modules-4.0 ( [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/nuage-puppet-modules-4.0.x86_64.rpm) ). The machine also needs lib-guestfs-tools installed. The script needs the directory containing the 10_files at [this link](https://github.com/nuagenetworks/nuage-ospdirector/tree/ML2-SRIOV/image-patching/stopgap-script). Copy these files and execute the script.   
+The user will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo, including the RPM nuage-puppet-modules-4.0 ( [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/nuage-puppet-modules-4.0.x86_64.rpm) ). The machine also needs lib-guestfs-tools installed. The script needs the directory containing the 10_files at [this link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD10/image-patching/stopgap-script). Copy these files and execute the script.   
 
 The script syntax is:   
-`source nuage_overcloud_full_patch.sh --RhelUserName=<value>  --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --RhelPool=<value> --ImageName='<value>' --Version=10`  
+`python nuage_overcloud_full_patch_w_ml2.py --RhelUserName=<value>  --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --RhelPool=<value> --ImageName='<value>' --Version=10`  
 
 This script takes in following input parameters:  
   RhelUserName: User name for the RHEL subscription    
@@ -71,7 +71,7 @@ This script takes in following input parameters:
 For an Openstack installation, a CMS (Cloud Management System) ID needs to be generated to configure with Nuage VSD installation. The assumption is that Nuage VSD and Nuage VSC are already running before overcloud is deployed.
 
 Steps to generate it:  
-* Copy the [folder](https://github.com/nuagenetworks/nuage-ospdirector/tree/ML2-SRIOV/generate-cms-id) to a machine that can reach VSD (typically the undercloud node)  
+* Copy the [folder](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD10/generate-cms-id) to a machine that can reach VSD (typically the undercloud node)  
 * From the folder run the following command to generate CMS_ID:  
 ```
 python configure_vsd_cms_id.py --server <vsd-ip-address>:<vsd-port> --serverauth <vsd-username>:<vsd-password> --organization <vsd-organization> --auth_resource /me --serverssl True --base_uri /nuage/api/<vsp-version>"  
@@ -406,7 +406,7 @@ parameter_defaults:
   NeutronNuageVSDPassword: 'csproot'
   NeutronNuageVSDOrganization: 'csp'
   NeutronNuageBaseURIVersion: 'v5_0'
-  NeutronNuageCMSId: 'e6a6d911-5f58-4641-b9c9-72d391c6e13a'
+  NeutronNuageCMSId: '34093615-9b5b-4b7d-aba9-c5cde3e70796'
   UseForwardedFor: true
   NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3'
   NeutronDBSyncExtraParams: '--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini --config-file /etc/neutron/plugins/nuage/plugin.ini'
@@ -418,15 +418,16 @@ parameter_defaults:
   NovaOVSBridge: 'alubr0'
   NeutronMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   InstanceNameTemplate: 'inst-%08x'
+  ControllerExtraConfig:
+    neutron::api_extensions_path: '/usr/lib/python2.7/site-packages/neutron/plugins/nuage/'
 ```
 
 ### nova-nuage-config.yaml for Virtual Setup
 ```
-# Heat environment file which can be used to enable
+# A Heat environment file which can be used to enable
 # Nuage backend on the compute, configured via puppet
 resource_registry:
-  OS::TripleO::ComputeExtraConfigPre: ../puppet/extraconfig/pre_deploy/compute/nova-nuage.yaml
-  OS::TripleO::Services::ComputeNeutronCorePlugin: ../puppet/services/neutron-compute-plugin-nuage.yaml
+  OS::TripleO::Services::ComputeNeutronCorePlugin: OS::TripleO::Services::ComputeNeutronCorePluginNuage
 
 parameter_defaults:
   NuageActiveController: '192.0.2.191'
@@ -440,11 +441,10 @@ parameter_defaults:
 
 ### nova-nuage-config.yaml for Baremetal Setup
 ```
-# Heat environment file which can be used to enable
+# A Heat environment file which can be used to enable
 # Nuage backend on the compute, configured via puppet
 resource_registry:
-  OS::TripleO::ComputeExtraConfigPre: ../puppet/extraconfig/pre_deploy/compute/nova-nuage.yaml
-  OS::TripleO::Services::ComputeNeutronCorePlugin: ../puppet/services/neutron-compute-plugin-nuage.yaml
+  OS::TripleO::Services::ComputeNeutronCorePlugin: OS::TripleO::Services::ComputeNeutronCorePluginNuage
 
 parameter_defaults:
   NuageActiveController: '192.0.2.191'
