@@ -225,6 +225,16 @@ For Virtual deployment, need to add --libvirt-type parameter as:
 
 **openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
 
+### HA
+
+For HA overcloud deployment, following command was used for deploying with Nuage:
+
+**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
+
+For Virtual deployment, need to add --libvirt-type parameter as:
+
+**openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
+
 where:   
 neutron-nuage-config.yaml is Controller specific parameter values   
 nova-nuage-config.yaml is Compute specific parameter values      
@@ -329,7 +339,7 @@ parameter_defaults:
 ```
 
 
-**node-info.yaml**
+**node-info.yaml for Non-HA**
 
 ```
 # Compute and Controller count can be set here
@@ -339,11 +349,19 @@ parameter_defaults:
   ComputeCount: 3
 ```
 
+**node-info.yaml for HA**
 
+```
+# Compute and Controller count can be set here
+
+parameter_defaults:
+  ControllerCount: 3
+  ComputeCount: 1
+```
 
 ## Parameter details
 
-This section described the details of the parameters specified in the template files. Also, the configuration files where these parameters are set and used. See OpenStack Newton user guide install section for more details.
+This section described the details of the parameters specified in the template files. Also, the configuration files where these parameters are set and used. See OpenStack Pike user guide install section for more details.
 
 ### Parameters on the Neutron Controller
 
@@ -481,7 +499,7 @@ NuageNovaApiEndpoint
 Maps to NOVA_API_ENDPOINT_TYPE parameter. This needs to correspond to the setting for the Nova API endpoint as configured by OSP Director
 ```
 
-**Parameter required for docker**
+### Parameter required for docker
 
 ```
 DockerInsecureRegistryAddress
