@@ -19,13 +19,11 @@ For OSP Director 12, few changes are required, both for the overcloud-full.qcow2
 
 ## Undercloud codebase changes
 
-Heat, Horizon and SR-IOV requires some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 12 yet. The patch file will add the missing code to the tripleo-heat-templates.
+Heat and Horizon requires some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 12 yet. The patch file will add the missing code to the tripleo-heat-templates.
 
 ## Overcloud image changes
 
 The changes required to modify heat.conf for Nuage Heat Plugin, is upstreamed at [this review](https://review.openstack.org/#/c/536628/). This review contains new code in manifests/heat directory with the associated tests and custom resources. ID: https://review.openstack.org/#/c/536628/. This change is not in OSP-Director 12 yet. The patching script mentioned below will take care of this change.
-
-The changes required to nova.conf for Nuage Nova Extensions Plugin, is still being reviewed at [this review](https://review.openstack.org/#/c/544785/). This review contains new code in manifests/nova directory with the associated tests and custom resources. ID: https://review.openstack.org/#/c/544785/. This change is not in OSP-Director 12 yet. The patching script mentioned below will take care of this change.
 
 Additionally, Nuage VRS and metadata agent configuration files need to be created and populated with the required parameters. This can be achieved by a new puppet module, nuage-puppet-modules, that needs to be included on the overcloud image along with other required Nuage packages.
 
@@ -269,8 +267,6 @@ parameter_defaults:
   NeutronTunnelIdRanges: ''
   NeutronNetworkVLANRanges: ''
   NeutronVniRanges: '1001:2000'
-  NovaPatchConfigMonkeyPatch: false
-  NovaPatchConfigMonkeyPatchModules: ''
   NovaOVSBridge: 'alubr0'
   NeutronMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   InstanceNameTemplate: 'inst-%08x'
@@ -332,13 +328,6 @@ parameter_defaults:
   DockerInsecureRegistryAddress: ['0.0.0.0:4000']
 ```
 
-**Parameter in docker-insecure-registry.yaml**
-
-```
-DockerInsecureRegistryAddress
-The IP Address and Port of an insecure docker namespace that will be configured in /etc/sysconfig/docker.
-The value can be multiple addresses separated by commas.
-```
 
 **node-info.yaml**
 
@@ -351,191 +340,236 @@ parameter_defaults:
 ```
 
 
+
+## Parameter details
+
+This section described the details of the parameters specified in the template files. Also, the configuration files where these parameters are set and used. See OpenStack Newton user guide install section for more details.
+
+### Parameters on the Neutron Controller
+
+The following parameters are mapped to values in /etc/neutron/plugins/nuage/plugin.ini file on the neutron controller
+
+```
+NeutronNuageNetPartitionName
+Maps to default_net_partition_name parameter
+```
+```
+NeutronNuageVSDIp
+Maps to server parameter
+```
+```
+NeutronNuageVSDUsername
+NeutronNuageVSDPassword
+Maps to serverauth as username:password
+```
+```
+NeutronNuageVSDOrganization
+Maps to organization parameter
+```
+```
+NeutronNuageBaseURIVersion
+Maps to the version in base_uri as /nuage/api/<version>
+```
+```
+NeutronNuageCMSId
+Maps to the cms_id parameter
+```
+The following parameters are mapped to values in /etc/neutron/neutron.conf file on the neutron controller
+```
+NeutronCorePlugin
+Maps to core_plugin parameter in [DEFAULT] section
+```
+```
+NeutronServicePlugins
+Maps to service_plugins parameter in [DEFAULT] section
+```
+The following parameters are mapped to values in /etc/nova/nova.conf file on the neutron controller
+```
+UseForwardedFor
+Maps to use_forwarded_for parameter in [DEFAULT] section
+```
+```
+NeutronMetadataProxySharedSecret
+Maps to metadata_proxy_shared_secret parameter in [neutron] section
+```
+```
+InstanceNameTemplate
+Maps to instance_name_template parameter in [DEFAULT] section
+```
+The following parameters are mapped to values in /etc/neutron/plugins/ml2/ml2_conf.ini file on the neutron controller
+```
+NeutronNetworkType
+Maps to tenant_network_types in [ml2] section
+```
+```
+NeutronPluginExtensions
+Maps to extension_drivers in [ml2] section
+```
+```
+NeutronTypeDrivers
+Maps to type_drivers in [ml2] section
+```
+```
+NeutronMechanismDrivers
+Maps to mechanism_drivers in [ml2] section
+```
+```
+NeutronFlatNetworks
+Maps to flat_networks parameter in [ml2_type_flat] section
+```
+```
+NeutronTunnelIdRanges
+Maps to tunnel_id_ranges in [ml2_type_gre] section
+```
+```
+NeutronNetworkVLANRanges
+Maps to network_vlan_ranges in [ml2_type_vlan] section
+```
+```
+NeutronVniRanges
+Maps to vni_ranges in [ml2_type_vxlan] section
+```
+
+The following parameters are used for setting/disabling services in undercloud's puppet code
+
+```
+OS::TripleO::Services::NeutronEnableDHCPAgent
+OS::TripleO::Services::NeutronEnableL3Agent
+OS::TripleO::Services::NeutronEnableMetadataAgent
+OS::TripleO::Services::NeutronEnableOVSAgent
+These parameters are used to disable the OpenStack default services as these are not used with Nuage integrated OpenStack cluster
+```
+
+The following parameter is used for setting values on the Controller using puppet code
+
+```
+NeutronNuageDBSyncExtraParams
+String of extra command line parameters to append to the neutron-db-manage upgrade head command
+```
+
+### Parameters on the Nova Compute
+The following parameters are mapped to values in /etc/default/openvswitch file on the nova compute
+
+```
+NuageActiveController
+Maps to ACTIVE_CONTROLLER parameter
+```
+```
+NuageStandbyController
+Maps to STANDBY_CONTROLLER parameter
+```
+The following parameters are mapped to values in /etc/nova/nova.conf file on the nova compute
+```
+NovaOVSBridge
+Maps to ovs_bridge parameter in [neutron] section
+```
+```
+NovaComputeLibvirtType
+Maps to virt_type parameter in [libvirt] section
+```
+```
+NovaIPv6
+Maps to use_ipv6 in [DEFAULT] section
+```
+The following parameters are mapped to values in /etc/default/nuage-metadata-agent file on the nova compute
+```
+NuageMetadataProxySharedSecret
+Maps to METADATA_PROXY_SHARED_SECRET parameter. This need to match the setting in neutron controller above
+```
+```
+NuageNovaApiEndpoint
+Maps to NOVA_API_ENDPOINT_TYPE parameter. This needs to correspond to the setting for the Nova API endpoint as configured by OSP Director
+```
+
+**Parameter required for docker**
+
+```
+DockerInsecureRegistryAddress
+The IP Address and Port of an insecure docker namespace that will be configured in /etc/sysconfig/docker.
+The value can be multiple addresses separated by commas.
+```
+
+
+
 # Appendix
 
-## ML2 and SRIOV
+### Issues and Resolution
 
-This feature allows an OpenStack installation to support Single Root I/O Virtualization (SR-IOV)-attached VMs (https://wiki.openstack.org/wiki/SR-IOV-Passthrough-For-Networking) with VSP-managed VMs on the same KVM hypervisor cluster. It provides a Nuage ML2 mechanism driver that coexists with the sriovnicswitch mechanism driver.
+#### 1. In case one or more of the overcloud deployed nodes is stopped
 
-Neutron ports attached through SR-IOV are configured by the sriovnicswitch mechanism driver. Neutron ports attached to Nuage VSD-managed networks are configured by the Nuage ML2 mechanism driver.
-
-Build Nova container images with Nuage nova extensions package.
-
+Then for the node that was shutdown
 ```
-#For Nova API and Nova Metadata because both these services point to the same docker image
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-api:<release> -f nuage-nova-api-dockerfile .
-example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 -f nuage-nova-api-dockerfile .
-
-#For Nova Conductor
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-conductor:<release> -f nuage-nova-conductor-dockerfile .
-example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-conductor:12.0-20180104.2 -f nuage-nova-conductor-dockerfile .
-
-#For Nova Scheduler
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-scheduler:<release> -f nuage-nova-scheduler-dockerfile .
-example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-nova-scheduler:12.0-20180104.2 -f nuage-nova-scheduler-dockerfile .
-
-Replace <machine-ip:port> with IP of machine and port on which local registry is listening.   
-For example, if local registry is listening on port 4000 on the machine with IP 0.0.0.0, then it will be 0.0.0.0:4000
+nova start <node_name> as in overcloud-controller-0 
 ```
 
-Push the docker images to local registry
-
+Once the node is up, execute the following on the node
 ```
-docker push <machine-ip>:port/rhosp12/openstack-nuage-nova-api:<release> 
-docker push <machine-ip>:port/rhosp12/openstack-nuage-nova-conductor:<release> 
-docker push <machine-ip>:port/rhosp12/openstack-nuage-nova-scheduler:<release> 
-example:
-docker push 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2
+pcs cluster start --all
+pcs status
 ```
 
-Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, nova-api, nova-metadata, nova-conductor, nova-scheduler and their config docker images to one in the local registry.
-
+If the services do not come up, then try
 ```
-DockerHeatApiCfnConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
-DockerHeatApiCfnImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
-DockerHeatApiConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
-DockerHeatApiImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
-DockerHeatConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
-DockerHeatEngineImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 
-DockerHorizonConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
-DockerHorizonImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
-DockerNovaApiImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
-DockerNovaConductorImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-conductor:12.0-20180104.2
-DockerNovaConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
-DockerNovaMetadataImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-api:12.0-20180104.2 
-DockerNovaSchedulerImage: 0.0.0.0:4000/rhosp12/openstack-nuage-nova-scheduler:12.0-20180104.2
+pcs resource cleanup
 ```
 
-## Overcloud Deploy Commands with SRIOV
-
-### Non-HA
-
-For non-HA overcloud deployment, following command was used for deploying with Nuage:
-
-**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml -e /home/stack/templates/neutron-sriov.yaml --ntp-server _ntp-server_**
-
-For Virtual deployment, need to add --libvirt-type parameter as:
-
-**openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml -e /home/stack/templates/neutron-sriov.yaml --ntp-server _ntp-server_**
-
-where:   
-neutron-nuage-config.yaml is Controller specific parameter values   
-nova-nuage-config.yaml is Compute specific parameter values   
-neutron-sriov.config is SR-IOV specific parameter values   
-docker-insecure-registry.yaml is IP and Port for Insecure Registry parameter   
-node-info.yaml is Information specifies count and flavor for Controller and Compute nodes.   
-
-### Sample Templates
-
-**neutron-nuage-config.yaml**
+#### 2. If the following issue is hit while running the patching script
 
 ```
-# A Heat environment file which can be used to enable a
-# a Neutron Nuage backend on the controller, configured via puppet
-resource_registry:
-  OS::TripleO::Services::NeutronDhcpAgent: OS::Heat::None
-  OS::TripleO::Services::NeutronL3Agent: OS::Heat::None
-  OS::TripleO::Services::NeutronMetadataAgent: OS::Heat::None
-  OS::TripleO::Services::NeutronOvsAgent: OS::Heat::None
-  OS::TripleO::Services::ComputeNeutronOvsAgent: OS::Heat::None
-  # Override the NeutronCorePlugin to use Nuage
-  OS::TripleO::Services::NeutronCorePlugin: OS::TripleO::Services::NeutronCorePluginML2Nuage
 
-parameter_defaults:
-  NeutronNuageNetPartitionName: 'Nuage_Partition_12'
-  NeutronNuageVSDIp: '192.0.2.118:8443'
-  NeutronNuageVSDUsername: 'csproot'
-  NeutronNuageVSDPassword: 'csproot'
-  NeutronNuageVSDOrganization: 'csp'
-  NeutronNuageBaseURIVersion: 'v5_0'
-  NeutronNuageCMSId: 'a91a28b8-28de-436b-a665-6d08a9346464'
-  UseForwardedFor: true
-  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3,,trunk,NuageNetTopology'
-  NeutronDBSyncExtraParams: '--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini --config-file /etc/neutron/plugins/nuage/plugin.ini'
-  NeutronTypeDrivers: 'vlan,vxlan,flat'
-  NeutronNetworkType: 'vxlan'
-  NeutronMechanismDrivers: ['nuage','nuage_sriov','sriovnicswitch']
-  NeutronPluginExtensions: 'nuage_subnet,nuage_port,port_security'
-  NeutronFlatNetworks: '*'
-  NeutronTunnelIdRanges: '1:1000'
-  NeutronNetworkVLANRanges: 'physnet1:2:100,physnet2:2:100'
-  NeutronVniRanges: '1001:2000'
-  MonkeyPatchEnable: true
-  NovaPatchConfigMonkeyPatch: true
-  NovaPatchConfigMonkeyPatchModules: 'nova.network.neutronv2.api:nuage_nova_extensions.nova.network.neutronv2.api.decorator'
-  NovaOVSBridge: 'alubr0'
-  NeutronMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
-  InstanceNameTemplate: 'inst-%08x'
-  HeatEnginePluginDirs: ['/usr/lib/python2.7/site-packages/nuage-heat/']
-  HorizonCustomizationModule: 'nuage_horizon.customization'
-  HorizonVhostExtraParams:
-    add_listen: true
-    priority: 10
-    access_log_format: '%a %l %u %t \"%r\" %>s %b \"%%{}{Referer}i\" \"%%{}{User-Agent}i\"'
-    aliases: [{'alias': '%{root_url}/static/nuage', 'path': '/usr/lib/python2.7/site-packages/nuage_horizon/static'}, {'alias': '%{root_url}/static', 'path': '/usr/share/openstack-dashboard/static'}]
-    directories: [{'path': '/usr/lib/python2.7/site-packages/nuage_horizon', 'options': ['FollowSymLinks'], 'allow_override': ['None'], 'require': 'all granted'}]
+virt-customize: error: libguestfs error: could not create appliance through 
+libvirt.
+
+Try running qemu directly without libvirt using this environment variable:
+export LIBGUESTFS_BACKEND=direct
 ```
 
-
-**nova-nuage-config.yaml for Baremetal Setup**
-
+Run the following command before executing the script
 ```
-# A Heat environment file which can be used to enable
-# Nuage backend on the compute, configured via puppet
-resource_registry:
-  OS::TripleO::Services::ComputeNeutronCorePlugin: OS::TripleO::Services::ComputeNeutronCorePluginNuage
-
-parameter_defaults:
-  NuageActiveController: '192.0.2.119'
-  NuageStandbyController: '0.0.0.0'
-  NovaPCIPassthrough: "[{\"devname\":\"eno2\",\"physical_network\":\"physnet1\"},{\"devname\":\"eno3\",\"physical_network\":\"physnet2\"}]"
-  NovaOVSBridge: 'alubr0'
-  NovaComputeLibvirtType: 'kvm'
-  NovaIPv6: False
-  NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
-  NuageNovaApiEndpoint: 'internalURL'
+export LIBGUESTFS_BACKEND=direct
 ```
 
-
-**nova-nuage-config.yaml for Virtual Setup**
-
-```
-# A Heat environment file which can be used to enable
-# Nuage backend on the compute, configured via puppet
-resource_registry:
-  OS::TripleO::Services::ComputeNeutronCorePlugin: OS::TripleO::Services::ComputeNeutronCorePluginNuage
-
-parameter_defaults:
-  NuageActiveController: '192.0.2.119'
-  NuageStandbyController: '0.0.0.0'
-  NovaPCIPassthrough: "[{\"devname\":\"eno2\",\"physical_network\":\"physnet1\"},{\"devname\":\"eno3\",\"physical_network\":\"physnet2\"}]"
-  NovaOVSBridge: 'alubr0'
-  NovaComputeLibvirtType: 'qemu'
-  NovaIPv6: False
-  NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
-  NuageNovaApiEndpoint: 'internalURL'
-```
-
-
-**neutron-sriov.yaml**
+#### 3. No valid host found error while registering nodes
 
 ```
-## A Heat environment that can be used to deploy SR-IOV
-resource_registry:
-  OS::TripleO::Services::NeutronSriovAgent: /usr/share/openstack-tripleo-heat-templates/puppet/services/neutron-sriov-agent.yaml
+openstack baremetal import --json instackenv.json
+No valid host was found. Reason: No conductor service registered which supports driver pxe_ipmitool. (HTTP 404)
+```
 
-parameter_defaults:
-  # Add PciPassthroughFilter to the scheduler default filters
-  NovaSchedulerDefaultFilters: ['RetryFilter','AvailabilityZoneFilter','RamFilter','ComputeFilter','ComputeCapabilitiesFilter','ImagePropertiesFilter','ServerGroupAntiAffinityFilter','ServerGroupAffinityFilter','PciPassthroughFilter']
-  NovaSchedulerAvailableFilters: ['nova.scheduler.filters.all_filters']
+Workaround: Install python package python-dracclient and restart ironic-conductor service. Then try the command again
+```
+sudo yum install -y python-dracclient
+exit (go to root user)
+systemctl restart openstack-ironic-conductor
+su - stack (switch to stack user)
+source stackrc (source stackrc)
+```
 
-  # Provide the vendorid:productid of the VFs
-  NeutronSupportedPCIVendorDevs: ['8086:154c','8086:10ca','8086:1520']
-  NeutronPhysicalDevMappings: "datacentre:eno2,physnet2:eno3"
+#### 4. ironic nde-list shows Instance UUID even after deleting the stack
+```
+[stack@instack ~]$ heat stack-list
+WARNING (shell) "heat stack-list" is deprecated, please use "openstack stack list" instead
++----+------------+--------------+---------------+--------------+
+| id | stack_name | stack_status | creation_time | updated_time |
++----+------------+--------------+---------------+--------------+
++----+------------+--------------+---------------+--------------+
+[stack@instack ~]$ nova list
++----+------+--------+------------+-------------+----------+
+| ID | Name | Status | Task State | Power State | Networks |
++----+------+--------+------------+-------------+----------+
++----+------+--------+------------+-------------+----------+
+[stack@instack ~]$ ironic node-list
++--------------------------------------+------+--------------------------------------+-------------+--------------------+-------------+
+| UUID                                 | Name | Instance UUID                        | Power State | Provisioning State | Maintenance |
++--------------------------------------+------+--------------------------------------+-------------+--------------------+-------------+
+| 9e57d620-3ec5-4b5e-96b1-bf56cce43411 | None | 1b7a6e50-3c15-4228-85d4-1f666a200ad5 | power off   | available          | False       |
+| 88b73085-1c8e-4b6d-bd0b-b876060e2e81 | None | 31196811-ee42-4df7-b8e2-6c83a716f5d9 | power off   | available          | False       |
+| d3ac9b50-bfe4-435b-a6f8-05545cd4a629 | None | 2b962287-6e1f-4f75-8991-46b3fa01e942 | power off   | available          | False       |
++--------------------------------------+------+--------------------------------------+-------------+--------------------+-------------+
+```
 
-  # Number of VFs that needs to be configured for a physical interface
-  NeutronSriovNumVFs: "eno2:5,eno3:7"
+Workaround: Manually remove instance_uuid reference
+```
+ironic node-update <node_uuid> remove instance_uuid
+E.g. ironic node-update 9e57d620-3ec5-4b5e-96b1-bf56cce43411 remove instance_uuid
 ```
