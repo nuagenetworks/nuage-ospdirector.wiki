@@ -44,7 +44,7 @@ Some of the generic neutron.conf and nova.conf parameters need to be configured 
 # Deployment steps
 
 ## Deploy undercloud 
-The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps before the `openstack overcloud deploy` command.  
+The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps till the `openstack overcloud deploy` command. The following needs to be taken care of before executing `openstack overcloud deploy`   
 
 ## Updating Undercloud codebase
 The upstream changes that are not in OSP Director 10.0 yet, need to be applied to the undercloud codebase. These changes are provided in the diff files at [this link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD10/tripleo-heat-templates-diff). This contains multiple **_diff_OSPD10_** files with differences across multiple openstack-tripleo-heat-templates versions that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/tripleo-heat-templates-diff/README.md)
@@ -83,6 +83,23 @@ python configure_vsd_cms_id.py --server 0.0.0.0:0 --serverauth username:password
 
 ## Optional Features   
 You can chose to enable the following features   
+### Horizon Extensions
+This feature provides Nuage extensions through Horizon with the following functionality:   
+```
+Net partition (admin only)
+Host and bridge ports attach to subnet (network)
+Manage gateways
+```
+To enable it, following steps need to be executed:   
+1. For "Updating Undercloud codebase" 
+2. For "Modification of overcloud-full image", the following nuage-horizon RPM needs to be added in addition to the ones mentioned above
+* nuage-openstack-horizon
+
+2. The "neutron-nuage-config.yaml"
+
+*
+*
+
 ### Linux bonding with VLANs
 
 Add network-environment.yaml file to /usr/share/openstack-tripleo-heat-templates/environments/
