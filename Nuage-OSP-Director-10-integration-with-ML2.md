@@ -44,7 +44,9 @@ Some of the generic neutron.conf and nova.conf parameters need to be configured 
 # Deployment steps
 
 ## Deploy undercloud 
-The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps till the `openstack overcloud deploy` command. The following needs to be taken care of before executing `openstack overcloud deploy`   
+The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps till the `openstack overcloud deploy` command. The following needs to be taken care of before executing `openstack overcloud deploy` command.   
+
+If optional features like heat extension, horizon extension or linux bonding with network isolation are required, then refer to the section of [Optional Features](https://github.com/nuagenetworks/nuage-ospdirector/wiki/Nuage-OSP-Director-10-integration-with-ML2#optional-features) before proceeding.
 
 ## Updating Undercloud codebase
 The upstream changes that are not in OSP Director 10.0 yet, need to be applied to the undercloud codebase. These changes are provided in the diff files at [this link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD10/tripleo-heat-templates-diff). This contains multiple **_diff_OSPD10_** files with differences across multiple openstack-tripleo-heat-templates versions that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/tripleo-heat-templates-diff/README.md)
@@ -83,6 +85,19 @@ python configure_vsd_cms_id.py --server 0.0.0.0:0 --serverauth username:password
 
 ## Optional Features   
 You can chose to enable the following features   
+### Heat Extensions
+This feature exposes Neutron extensions for Nuage VSP as Heat Resources. This allows automation of Nuage-specific capabilities through HOT templates and Heat Stacks. 
+To enable it, the following steps need to be executed:   
+1. For "Updating Undercloud codebase" changes, nothing additional is required
+2. For "Modification of overcloud-full image", the following nuage-heat RPM needs to be added in addition to the RPMs mentioned  
+```
+nuage-openstack-heat
+```
+3. Lastly for "Deploy Overcloud", the heat template `neutron-nuage-config.yaml` needs to include the following parameter value:
+```
+HeatEnginePluginDirs: '/usr/lib/python2.7/site-packages/nuage-heat/'
+```
+
 ### Horizon Extensions
 This feature provides Nuage extensions through Horizon with the following functionality:   
 ```
@@ -91,14 +106,21 @@ Host and bridge ports attach to subnet (network)
 Manage gateways
 ```
 To enable it, following steps need to be executed:   
-1. For "Updating Undercloud codebase" 
-2. For "Modification of overcloud-full image", the following nuage-horizon RPM needs to be added in addition to the ones mentioned above
-* nuage-openstack-horizon
+1. For "Updating Undercloud codebase" changes, nothing additional is required
+2. For "Modification of overcloud-full image", the following nuage-horizon RPM needs to be added in addition to the RPMs mentioned  
+```
+nuage-openstack-horizon
+```
+3. Lastly for "Deploy Overcloud", the heat template `neutron-nuage-config.yaml` needs to include the following parameter value:
+```
+HorizonVhostExtraParams:
+    add_listen: false
+    priority: 10
+    access_log_format: '%a %l %u %t \"%r\" %>s %b \"%%{}{Referer}i\" \"%%{}{User-Agent}i\"'
+    aliases: [{'alias': '%{root_url}/static/nuage', 'path': '/usr/lib/python2.7/site-packages/nuage_horizon/static'}, {'alias': '%{root_url}/static', 'path': '/usr/share/openstack-dashboard/static'}]
+    directories: [{'path': '/usr/lib/python2.7/site-packages/nuage_horizon', 'options': ['FollowSymLinks'], 'allow_override': ['None'], 'require': 'all granted'}]
+```
 
-2. The "neutron-nuage-config.yaml"
-
-*
-*
 
 ### Linux bonding with VLANs
 
@@ -282,10 +304,16 @@ properties:
                   ip_netmask: {get_param: TenantIpSubnet}
 ```
 
-Since Nuage uses alubr0 bridge for connectivity and does not rely on the default br-ex bridge, we need to add a route for external network VLAN on the undercloud using br-ctlplane IP as the gateway
+From OSPD 9 onwards, a verification step was added where the overcloud nodes will ping the gateway to verify connectivity on the external network vlan. Without this verification step the deployment would fail. 
+This is the case in deployments with linux bonding and network isolation. 
+Since Nuage uses alubr0 bridge for connectivity and does not rely on the default br-ex bridge, to complete the verification step, a route for external network VLAN is added on the undercloud.
 ```
 Example:
 sudo route add -net 10.0.0.0/16 gw 192.0.2.1
+```
+where:
+```
+192.0.2.1 is the default br-ctlplane IP   
 ```
 
 ## Deploy Overcloud
