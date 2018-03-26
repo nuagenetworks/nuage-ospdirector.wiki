@@ -121,6 +121,33 @@ HorizonVhostExtraParams:
     directories: [{'path': '/usr/lib/python2.7/site-packages/nuage_horizon', 'options': ['FollowSymLinks'], 'allow_override': ['None'], 'require': 'all granted'}]
 ```
 
+### ML2 and SRIOV
+This feature allows an OpenStack installation to support Single Root I/O Virtualization (SR-IOV)-attached VMs (https://wiki.openstack.org/wiki/SR-IOV-Passthrough-For-Networking) with VSP-managed VMs on the same KVM hypervisor cluster. It provides a Nuage ML2 mechanism driver that coexists with the sriovnicswitch mechanism driver.
+
+Neutron ports attached through SR-IOV are configured by the sriovnicswitch mechanism driver. Neutron ports attached to Nuage VSD-managed networks are configured by the Nuage ML2 mechanism driver.
+
+To enable it, the following steps need to be executed:   
+1. For "Updating Undercloud codebase" changes, nothing additional is required
+2. For "Modification of overcloud-full image", the [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/stopgap-script/nuage_overcloud_full_patch_w_ml2.py) will take care of updating the image. Nothing additional is required
+3. Lastly for "Deploy Overcloud", few additional parameters and template files are required.
+
+* The heat template `neutron-nuage-config.yaml` needs to include the following additional/modified parameter values:
+```
+  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3,trunk,NuageNetTopology'
+  NeutronTypeDrivers: "vlan,vxlan,flat"
+  NeutronMechanismDrivers: ['nuage','nuage_sriov','sriovnicswitch']
+  NeutronFlatNetworks: '*'
+  NeutronTunnelIdRanges: "1:1000"
+  NeutronNetworkVLANRanges: "physnet1:2:100,physnet2:2:100"
+  NeutronVniRanges: "1001:2000"
+  NovaPatchConfigMonkeyPatch: true
+  NovaPatchConfigMonkeyPatchModules: 'nova.network.neutronv2.api:nuage_nova_extensions.nova.network.neutronv2.api.decorator'
+```
+* The heat template `nova-nuage-config.yaml` needs to include the following additional parameter value:
+```
+NovaPCIPassthrough: "[{\"devname\":\"eno2\",\"physical_network\":\"physnet1\"},{\"devname\":\"eno3\",\"physical_network\":\"physnet2\"}]"
+```
+* Lastly, the overcloud deployment command needs to include "neutron-sriov.yaml" file. A sample is provided in the "Sample Templates" section.
 
 ### Linux bonding with VLANs
 
@@ -501,6 +528,25 @@ parameter_defaults:
   NuageNovaApiEndpoint: 'internalURL'
 ```
 
+### neutron-sriov.yaml
+```
+## A Heat environment that can be used to deploy SR-IOV
+resource_registry:
+  OS::TripleO::Services::NeutronSriovAgent: /usr/share/openstack-tripleo-heat-templates/puppet/services/neutron-sriov-agent.yaml
+
+parameter_defaults:
+  # Add PciPassthroughFilter to the scheduler default filters
+  NovaSchedulerDefaultFilters: ['RetryFilter','AvailabilityZoneFilter','RamFilter','ComputeFilter','ComputeCapabilitiesFilter','ImagePropertiesFilter','ServerGroupAntiAffinityFilter','ServerGroupAffinityFilter','PciPassthroughFilter']
+  NovaSchedulerAvailableFilters: ['nova.scheduler.filters.all_filters']
+  
+  # Provide the vendorid:productid of the VFs
+  NeutronSupportedPCIVendorDevs: ['8086:154c','8086:10ca','8086:1520']
+  NeutronPhysicalDevMappings: "datacentre:eno2,physnet2:eno3"
+
+  # Number of VFs that needs to be configured for a physical interface
+  NeutronSriovNumVFs: "eno2:5,eno3:7"
+```
+
 ## Parameter details
 This section described the details of the parameters specified in the template files. Also, the configuration files where these parameters are set and used. See OpenStack Newton user guide install section for more details.
 
@@ -640,108 +686,6 @@ Maps to NOVA_API_ENDPOINT_TYPE parameter. This needs to correspond to the settin
 ```
 
 # Appendix
-## ML2 and SRIOV
-This feature allows an OpenStack installation to support Single Root I/O Virtualization (SR-IOV)-attached VMs (https://wiki.openstack.org/wiki/SR-IOV-Passthrough-For-Networking) with VSP-managed VMs on the same KVM hypervisor cluster. It provides a Nuage ML2 mechanism driver that coexists with the sriovnicswitch mechanism driver.
-
-Neutron ports attached through SR-IOV are configured by the sriovnicswitch mechanism driver. Neutron ports attached to Nuage VSD-managed networks are configured by the Nuage ML2 mechanism driver.
-
-### Sample Templates
-
-
-### neutron-nuage-config.yaml
-```
-# A Heat environment file which can be used to enable a
-# a Neutron Nuage backend on the controller, configured via puppet
-resource_registry:
-  OS::TripleO::Services::NeutronDhcpAgent: OS::Heat::None
-  OS::TripleO::Services::NeutronL3Agent: OS::Heat::None
-  OS::TripleO::Services::NeutronMetadataAgent: OS::Heat::None
-  OS::TripleO::Services::NeutronOvsAgent: OS::Heat::None
-  OS::TripleO::Services::ComputeNeutronOvsAgent: OS::Heat::None
-  # Override the NeutronCorePlugin to use Nuage
-  OS::TripleO::Services::NeutronCorePlugin: OS::TripleO::Services::NeutronCorePluginML2Nuage
-
-parameter_defaults:
-  NeutronNuageNetPartitionName: 'Nuage_Partition'
-  NeutronNuageVSDIp: '192.0.2.112:8443'
-  NeutronNuageVSDUsername: 'csproot'
-  NeutronNuageVSDPassword: 'csproot'
-  NeutronNuageVSDOrganization: 'csp'
-  NeutronNuageBaseURIVersion: 'v4_0'
-  NeutronNuageCMSId: '3202ec2e-0119-4bee-8f66-be346b407f43'
-  UseForwardedFor: true
-  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3,trunk,NuageNetTopology'
-  NeutronDBSyncExtraParams: '--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini --config-file /etc/neutron/plugins/nuage/plugin.ini'
-  NeutronTypeDrivers: "vlan,vxlan,flat"
-  NeutronNetworkType: 'vxlan'
-  NeutronMechanismDrivers: ['nuage','nuage_sriov','sriovnicswitch']
-  NeutronPluginExtensions: "nuage_subnet,nuage_port,port_security"
-  NeutronFlatNetworks: '*'
-  NeutronTunnelIdRanges: "1:1000"
-  NeutronNetworkVLANRanges: "physnet1:2:100,physnet2:2:100"
-  NeutronVniRanges: "1001:2000"
-  NovaPatchConfigMonkeyPatch: true
-  NovaPatchConfigMonkeyPatchModules: 'nova.network.neutronv2.api:nuage_nova_extensions.nova.network.neutronv2.api.decorator'
-  NovaOVSBridge: 'alubr0'
-  NeutronMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
-  InstanceNameTemplate: 'inst-%08x'
-```
-
-### nova-nuage-config.yaml for Virtual Setup
-```
-# A Heat environment file which can be used to enable
-# Nuage backend on the compute, configured via puppet
-resource_registry:
-  OS::TripleO::ComputeExtraConfigPre: ../puppet/extraconfig/pre_deploy/compute/nova-nuage.yaml
-  OS::TripleO::Services::ComputeNeutronCorePlugin: ../puppet/services/neutron-compute-plugin-nuage.yaml
-
-parameter_defaults:
-  NuageActiveController: '192.0.2.120'
-  NuageStandbyController: '0.0.0.0'
-  NovaPCIPassthrough: "[{\"devname\":\"eno2\",\"physical_network\":\"physnet1\"},{\"devname\":\"eno3\",\"physical_network\":\"physnet2\"}]"
-  NovaOVSBridge: 'alubr0'
-  NovaComputeLibvirtType: 'qemu'
-  NovaIPv6: False
-  NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
-  NuageNovaApiEndpoint: 'internalURL'
-```
-
-### nova-nuage-config.yaml for Baremetal Setup
-```
-# A Heat environment file which can be used to enable
-# Nuage backend on the compute, configured via puppet
-resource_registry:
-  OS::TripleO::ComputeExtraConfigPre: ../puppet/extraconfig/pre_deploy/compute/nova-nuage.yaml
-  OS::TripleO::Services::ComputeNeutronCorePlugin: ../puppet/services/neutron-compute-plugin-nuage.yaml
-
-parameter_defaults:
-  NuageActiveController: '192.0.2.120'
-  NuageStandbyController: '0.0.0.0'
-  NovaPCIPassthrough: "[{\"devname\":\"eno2\",\"physical_network\":\"physnet1\"},{\"devname\":\"eno3\",\"physical_network\":\"physnet2\"}]"
-  NovaOVSBridge: 'alubr0'
-  NovaComputeLibvirtType: 'kvm'
-  NovaIPv6: False
-  NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
-  NuageNovaApiEndpoint: 'internalURL'
-```
-### neutron-sriov.yaml
-```
-## A Heat environment that can be used to deploy SR-IOV
-resource_registry:
-  OS::TripleO::Services::NeutronSriovAgent: ../puppet/services/neutron-sriov-agent.yaml
-
-parameter_defaults:
-  # Add PciPassthroughFilter to the scheduler default filters
-  NovaSchedulerDefaultFilters: ['RetryFilter','AvailabilityZoneFilter','RamFilter','ComputeFilter','ComputeCapabilitiesFilter','ImagePropertiesFilter','ServerGroupAntiAffinityFilter','ServerGroupAffinityFilter','PciPassthroughFilter']
-  NovaSchedulerAvailableFilters: ['nova.scheduler.filters.all_filters']
-  
-  # Provide the vendorid:productid of the VFs
-  NeutronSupportedPCIVendorDevs: ['8086:154c','8086:10ca','8086:1520']
-  NeutronPhysicalDevMappings: "datacentre:eno2,physnet2:eno3"
-
-  # Number of VFs that needs to be configured for a physical interface
-  NeutronSriovNumVFs: "eno2:5,eno3:7"
-```
 
 ### Issues and Resolution
 #### 1. In case one or more of the overcloud deployed nodes is stopped
