@@ -397,6 +397,16 @@ net-bond-with-vlans.yaml: Configures an IP address and a pair of bonded nics on 
 neutron-nuage-config.yaml: Controller specific parameter values  
 nova-nuage-config.yaml: Compute specific parameter values  
 
+### Including-SRIOV
+For including SRIOV in the overcloud deployment, following command can be used to include neutron-sriov environment file:
+
+**openstack overcloud deploy --templates -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-sriov.yaml --control-scale 2 --compute-scale 2 --ceph-storage-scale 0 --block-storage-scale 0 --swift-storage-scale 0**
+
+where:  
+neutron-nuage-config.yaml: Controller specific parameter values  
+nova-nuage-config.yaml: Compute specific parameter values  
+neutron-sriov.yaml: Neutron SRIOV specific parameter values
+
 ## Sample Templates
 ### network-environment.yaml
 ```
