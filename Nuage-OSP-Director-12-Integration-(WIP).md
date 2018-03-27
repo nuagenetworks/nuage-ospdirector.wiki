@@ -309,7 +309,7 @@ parameter_defaults:
 
 ```
 parameter_defaults:
-  DockerInsecureRegistryAddress: ['0.0.0.0:4000']
+  DockerInsecureRegistryAddress: ['192.0.2.1:8787']
 ```
 
 
