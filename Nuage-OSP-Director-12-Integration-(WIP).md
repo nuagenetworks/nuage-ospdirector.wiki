@@ -51,6 +51,8 @@ Some of the generic neutron.conf and nova.conf parameters need to be configured 
 ## Deploy undercloud
 
 The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps before the `openstack overcloud deploy` command.
+Note: If planning on using remote-registry for overcloud container images set masquerade_network=<brctl-plane-cidr>.
+For example if undercloud-ip is 192.0.2.1 then replace brctl-plane-cidr with 192.0.2.0/24
 
 ## Updating Undercloud codebase
 
@@ -107,83 +109,55 @@ baseurl = <baseurl>
 Run the below commands to build the Nuage docker images
 
 ```
+By default on undercloud, local registry will be listening on port 8787.
+Let us consider Undercloud IP as 192.0.2.1
+
 #For Nuage Heat Engine
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-engine:<release> -f nuage-heat-engine-dockerfile .
-example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 -f nuage-heat-engine-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-engine:<release> -f nuage-heat-engine-dockerfile .
+
+Example:
+docker build -t 192.0.2.1:8787/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 -f nuage-heat-engine-dockerfile .
 
 #For Nuage Heat API and Heat API Cron because both these services point to the same docker image
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
-example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api:12.0-20180104.2 -f nuage-heat-api-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
+
+Example:
+docker build -t 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api:12.0-20180104.2 -f nuage-heat-api-dockerfile .
 
 #For Nuage Heat API-CFN
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
-example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2 -f nuage-heat-api-cfn-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+
+Example:
+docker build -t 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2 -f nuage-heat-api-cfn-dockerfile .
 
 #For Nuage Horizon
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-horizon:<release> -f nuage-horizon-dockerfile .
-example:
-docker build -t <machine-ip:port>/rhosp12/openstack-nuage-horizon:12.0-20180104.2 -f nuage-horizon-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-horizon:<release> -f nuage-horizon-dockerfile .
 
-
-Replace <machine-ip:port> with IP of machine and port on which local registry is listening.   
-For example, if local registry is listening on port 4000 on the machine with IP 0.0.0.0, then it will be 0.0.0.0:4000
-```
- 
-During deployment, to make overcloud use Nuage container images rather than Red Hat registry images, a local registry has to be created on undercloud. The command to create a local registry is
-
-```
-docker run -d --name registry --restart=always -p 4000:5000 -v registry:/var/lib/registry registry:2   
-
-The local registry on the undercloud can be mapped to on any free port in this example local registry is listening on 4000.
+Example:
+docker build -t 192.0.2.1:8787/rhosp12/openstack-nuage-horizon:12.0-20180104.2 -f nuage-horizon-dockerfile .
 ```
 
-Below configuration changes are needed to push the container images into local registry.
 
-* Create or modify /etc/sysconfig/docker to include the following line
-
-```
-INSECURE_REGISTRY=”--insecure-registry machine_ip:4000”
-example:
-INSECURE_REGISTRY=”--insecure-registry 0.0.0.0:4000”
-```
-
-* Modify /etc/systemd/system/docker.service/99-unset-mountflags.conf to include /etc/sysconfig/docker as EnvironmentFile.
+During the deployment, configure the Overcloud to use the Nuage container images instead of the Red Hat registry images by pushing the build Nuage container images to local registry.
 
 ```
-[Service]
-EnvironmentFile=/etc/sysconfig/docker
-```
-
-* Run the following two commands to make the changes take affect.
-
-```
-systemctl daemon-reload
-systemctl restart docker
-```
-
-To push the images into local registry run the below commands
-
-```
-docker push <machine-ip>:port/rhosp12/openstack-nuage-heat-engine:<release>
-docker push <machine-ip:port>/rhosp12/openstack-nuage-heat-api:<release>
-docker push <machine-ip:port>/rhosp12/openstack-nuage-heat-api-cfn:<release>
-docker push <machine-ip>:port/rhosp12/openstack-nuage-horizon:<release>  
+docker push 192.0.2.1:8787/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2
+docker push 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+docker push 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
+docker push 192.0.2.1:8787/rhosp12/openstack-nuage-horizon:12.0-20180104.2
 ```
 
 Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon and their config docker images to one in the local registry.
 
 ```
-DockerHeatApiCfnConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
-DockerHeatApiCfnImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
-DockerHeatApiConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
-DockerHeatApiImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
-DockerHeatConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
-DockerHeatEngineImage: 0.0.0.0:4000/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 
-DockerHorizonConfigImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2
-DockerHorizonImage: 0.0.0.0:4000/rhosp12/openstack-nuage-horizon:12.0-20180104.2 
+DockerHeatApiCfnConfigImage: 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
+DockerHeatApiCfnImage: 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2
+DockerHeatApiConfigImage: 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+DockerHeatApiImage: 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+DockerHeatConfigImage: 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api:12.0-20180104.2
+DockerHeatEngineImage: 192.0.2.1:8787/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2
+DockerHorizonConfigImage: 192.0.2.1:8787/rhosp12/openstack-nuage-horizon:12.0-20180104.2
+DockerHorizonImage: 192.0.2.1:8787/rhosp12/openstack-nuage-horizon:12.0-20180104.2
 ```
 
 
