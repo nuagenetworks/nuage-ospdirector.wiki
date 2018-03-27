@@ -537,6 +537,7 @@ parameter_defaults:
   NovaIPv6: False
   NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   NuageNovaApiEndpoint: 'internalURL'
+  NuageBridgeMTU: '9000'
 ```
 
 ### nova-nuage-config.yaml for Baremetal Setup
@@ -554,6 +555,7 @@ parameter_defaults:
   NovaIPv6: False
   NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   NuageNovaApiEndpoint: 'internalURL'
+  NuageBridgeMTU: '9000'
 ```
 
 ### neutron-sriov.yaml
