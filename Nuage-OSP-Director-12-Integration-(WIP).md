@@ -50,9 +50,16 @@ Some of the generic neutron.conf and nova.conf parameters need to be configured 
 
 ## Deploy undercloud
 
-The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps before the `openstack overcloud deploy` command.
-Note: If planning on using remote-registry for overcloud container images set masquerade_network=<brctl-plane-cidr>.
+The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps before the `openstack overcloud deploy` command.   
+
+Note: If planning on using remote-registry for overcloud container images, you have to NAT the brctl-plane cidr on the undercloud and this can be done in two ways. 
+
+1) This is the preferred way, in undercloud.conf, set masquerade_network=<brctl-plane-cidr>.
 For example if undercloud-ip is 192.0.2.1 then replace brctl-plane-cidr with 192.0.2.0/24
+
+2) Or, if undercloud-ip is 192.0.2.1 then you can directly run the below command to add the iptable rule to NAT that overcloud IP's
+
+`iptables -A POSTROUTING -t nat -s 192.0.2.0/24 -j MASQUERADE`   
 
 ## Updating Undercloud codebase
 
