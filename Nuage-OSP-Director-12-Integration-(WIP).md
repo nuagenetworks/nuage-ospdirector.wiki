@@ -33,7 +33,7 @@ Since the typical deployment scenario of OSP Director assumes that all the packa
 * nuage-openstack-neutronclient
 * nuage-metadata-agent
 * selinux-policy-nuage
-* nuage-puppet-modules-4.0 ([link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/nuage-puppet-modules-4.0.x86_64.rpm)) 
+* nuage-puppet-modules-4.0 ([link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/image-patching/nuage-puppet-modules-4.0.x86_64.rpm)) 
 * nuage-openvswitch (Nuage VRS)  
 
 Also, we need to un-install OVS and Install VRS
@@ -63,13 +63,13 @@ For example if undercloud-ip is 192.0.2.1 then replace brctl-plane-cidr with 192
 
 ## Updating Undercloud codebase
 
-The upstream changes that are not in OSP Director 12 yet, need to be applied to the undercloud codebase. These changes are provided in the diff file at [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/tripleo-heat-templates-diff/diff_OSPD-12). This contains the diff_OSPD-12 file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/tripleo-heat-templates-diff/README.md).
+The upstream changes that are not in OSP Director 12 yet, need to be applied to the undercloud codebase. These changes are provided in the diff file at [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/tripleo-heat-templates-diff/diff_OSPD12_7.0.3-22). This contains the diff_OSPD12_7.0.3-22 file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/tripleo-heat-templates-diff/README.md).
 
 ## Modify overcloud-full.qcow2 to include Nuage components
 
-The installation of packages and un-installation of OVS can be done via this [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/stopgap-script/nuage_overcloud_full_patch_12.py).
+The installation of packages and un-installation of OVS can be done via this [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/image-patching/stopgap-script/nuage_overcloud_full_patch_12.py).
 
-Since the files required for configuring nova-patch and heat-plugin are not in the OSP-Director codebase the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/ML2-SRIOV/image-patching/stopgap-script/nuage_overcloud_full_patch_12.py). Copy the directory containing the 12_files and the script at [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/ML2-SRIOV/image-patching/stopgap-script).
+Since the files required for configuring nova-patch and heat-plugin are not in the OSP-Director codebase the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/image-patching/stopgap-script/nuage_overcloud_full_patch_12.py). Copy the directory containing the 12_files and the script at [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD12/image-patching/stopgap-script).
 
 The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. 
 
@@ -89,7 +89,7 @@ Version: OSP-Director version (12)
 ## Building Docker Images
 
 
-On Undercloud, create a directory named Nuage-OSPD-Dockerfiles on undercloud and copy all dockerfiles and nuage.repo file from this [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/ML2-SRIOV/nuage-ospd12-dockerfiles) to Nuage-OSPD-Dockerfiles.
+On Undercloud, create a directory named Nuage-OSPD-Dockerfiles on undercloud and copy all dockerfiles and nuage.repo file from this [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD12/nuage-ospd12-dockerfiles) to Nuage-OSPD-Dockerfiles.
 
 On the undercloud, follow Red Hat documentation and configure overcloud to use a registry. Using the registry, generate /home/stack/templates/overcloud_images.yaml environment file, which contains container images location. Using this environment file, get the release number to which container images are pointed to. 
 
@@ -179,7 +179,7 @@ For an Openstack installation, a CMS (Cloud Management System) ID needs to be ge
 
 Steps to generate it:
 
-* Copy the [folder](https://github.com/nuagenetworks/nuage-ospdirector/tree/ML2-SRIOV/generate-cms-id) to a machine that can reach VSD (typically the undercloud node)
+* Copy the [folder](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD12/generate-cms-id) to a machine that can reach VSD (typically the undercloud node)
 * From the folder run the following command to generate CMS_ID:
 
 ```
