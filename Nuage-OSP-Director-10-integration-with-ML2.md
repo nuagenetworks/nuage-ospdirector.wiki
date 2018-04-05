@@ -350,16 +350,8 @@ properties:
 ```
 
 From OSPD 9 onwards, a verification step was added where the overcloud nodes will ping the gateway to verify connectivity on the external network vlan. Without this verification step the deployment would fail. 
-This is the case in deployments with linux bonding and network isolation. 
-Since Nuage uses alubr0 bridge for connectivity and does not rely on the default br-ex bridge, to complete the verification step, a route for external network VLAN is added on the undercloud.
-```
-Example:
-sudo route add -net 10.0.0.0/16 gw 192.0.2.1
-```
-where:
-```
-192.0.2.1 is the default br-ctlplane IP   
-```
+This is the case in deployments with linux bonding and network isolation.   
+For this verification step, the _ExternalInterfaceDefaultRoute_ IP configured in the template _network-environment.yaml_ should be reachable from the overcloud controller node(s) on the External API VLAN. This gateway can reside on the Undercloud as well. The gateway needs to be tagged with the same VLAN ID as that of the External API network of the controller.
 
 ## Deploy Overcloud
 For OSP Director, tuskar deployment commands are recommended. But as part of Nuage integration effort, it was found that heat-templates provide more options and customization to overcloud deployment. The templates can be passed in "openstack overcloud deploy" command line options and can create or update an overcloud deployment.
