@@ -369,6 +369,9 @@ where:
 neutron-nuage-config.yaml: Controller specific parameter values  
 nova-nuage-config.yaml: Compute specific parameter values  
 
+for customized templates:  
+Use ```<path-to-template>``` instead of ```/usr/share/openstack-tripleo-heat-templates/environments/```  
+
 ### HA
 For HA deployment, following command was used for deploying with Nuage:
 
@@ -382,6 +385,8 @@ where:
 neutron-nuage-config.yaml: Controller specific parameter values  
 nova-nuage-config.yaml: Compute specific parameter values  
 
+for customized templates:  
+Use ```<path-to-template>``` instead of ```/usr/share/openstack-tripleo-heat-templates/environments/```  
 
 ### Linux bonding Non-HA with Nuage
 For linux bonding deployment with VLANs, following command was used for deploying with Nuage:
@@ -395,6 +400,9 @@ net-bond-with-vlans.yaml: Configures an IP address and a pair of bonded nics on 
 neutron-nuage-config.yaml: Controller specific parameter values  
 nova-nuage-config.yaml: Compute specific parameter values  
 
+for customized templates:  
+Use ```<path-to-template>``` instead of ```/usr/share/openstack-tripleo-heat-templates/environments/```  
+
 ### Linux bonding HA with Nuage
 For linux bonding deployment with VLANs for HA config, following command was used for deploying with Nuage:
 
@@ -407,6 +415,9 @@ net-bond-with-vlans.yaml: Configures an IP address and a pair of bonded nics on 
 neutron-nuage-config.yaml: Controller specific parameter values  
 nova-nuage-config.yaml: Compute specific parameter values  
 
+for customized templates:  
+Use ```<path-to-template>``` instead of ```/usr/share/openstack-tripleo-heat-templates/environments/```  
+
 ### Including-SRIOV
 For including SRIOV in the overcloud deployment, following command can be used to include neutron-sriov environment file:
 
@@ -416,6 +427,9 @@ where:
 neutron-nuage-config.yaml: Controller specific parameter values  
 nova-nuage-config.yaml: Compute specific parameter values  
 neutron-sriov.yaml: Neutron SRIOV specific parameter values
+
+for customized templates:  
+Use ```<path-to-template>``` instead of ```/usr/share/openstack-tripleo-heat-templates/environments/```  
 
 ## Sample Templates
 ### network-environment.yaml
@@ -477,6 +491,8 @@ parameter_defaults:
   # Customize bonding options, e.g. "mode=4 lacp_rate=1 updelay=1000 miimon=100"
   BondInterfaceOvsOptions: "bond_mode=active-backup"
 ```
+for customized templates:  
+Change ```../network/config/bond-with-vlans/``` to ```<path-to-template>```  
 
 ### neutron-nuage-config.yaml
 ```
@@ -568,6 +584,8 @@ parameter_defaults:
   # Number of VFs that needs to be configured for a physical interface
   NeutronSriovNumVFs: "eno2:5,eno3:7"
 ```
+for customized templates:  
+Change ```/usr/share/openstack-tripleo-heat-templates/puppet/services/``` to ```<path-to-template>```  
 
 ## Parameter details
 This section described the details of the parameters specified in the template files. Also, the configuration files where these parameters are set and used. See OpenStack Newton user guide install section for more details.
