@@ -415,7 +415,7 @@ For linux bonding deployment with VLANs, following command was used for deployin
 
 **openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/docker-insecure-registry.yaml  -e /usr/share/openstack-tripleo-heat-templates/environments/network-environment.yaml -e /home/stack/templates/node-info.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/network-isolation.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/net-bond-with-vlans.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server time1.gslb.alcatel-lucent.com**
 
-where:
+where:   
 network-environment.yaml: Configures additional network environment variables   
 network-isolation.yaml: Enables creation of networks for isolated overcloud traffic   
 net-bond-with-vlans.yaml: Configures an IP address and a pair of bonded nics on each network   
