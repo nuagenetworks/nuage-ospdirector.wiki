@@ -31,7 +31,7 @@ Since the typical deployment scenario of OSP Director assumes that all the packa
 * nuage-nova-extensions  
 * nuage-metadata-agent  
 * selinux-policy-nuage  
-* nuage-puppet-modules-4.0 ( [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/nuage-puppet-modules-4.0.x86_64.rpm) )  
+* nuage-puppet-modules-5.0 ( [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/nuage-puppet-modules-5.0.x86_64.rpm) )  
 * nuage-openvswitch (Nuage VRS)  
 
 Also, we need to un-install OVS and Install Nuage VRS
@@ -55,7 +55,7 @@ The upstream changes that are not in OSP Director 10.0 yet, need to be applied t
 The installation of packages and un-installation of OVS can be done via [this script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/stopgap-script/nuage_overcloud_full_patch_w_ml2.py).  
 Since the files required to configure plugin.ini, neutron.conf and ml2_conf.ini are not in the OSP Director yet, the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/stopgap-script/nuage_overcloud_full_patch_w_ml2.py). For the next release this code will be upstreamed.   
 
-The user will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo, including the RPM nuage-puppet-modules-4.0 ( [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/nuage-puppet-modules-4.0.x86_64.rpm) ). The machine also needs lib-guestfs-tools installed. The script needs the directory containing the 10_files at [this link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD10/image-patching/stopgap-script). Copy these files and execute the script.   
+The user will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo, including the RPM nuage-puppet-modules-5.0 ( [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD10/image-patching/nuage-puppet-modules-5.0.x86_64.rpm) ). The machine also needs lib-guestfs-tools installed. The script needs the directory containing the 10_files at [this link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD10/image-patching/stopgap-script). Copy these files and execute the script.   
 
 The script syntax is:   
 `python nuage_overcloud_full_patch_w_ml2.py --RhelUserName=<value>  --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --RhelPool=<value> --ImageName='<value>' --Version=10`  
