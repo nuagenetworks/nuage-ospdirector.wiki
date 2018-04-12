@@ -33,7 +33,7 @@ Since the typical deployment scenario of OSP Director assumes that all the packa
 * nuage-openstack-neutronclient
 * nuage-metadata-agent
 * selinux-policy-nuage
-* nuage-puppet-modules-4.0 ([link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/image-patching/nuage-puppet-modules-4.0.x86_64.rpm)) 
+* nuage-puppet-modules-5.0 ([link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/image-patching/nuage-puppet-modules-5.0.x86_64.rpm)) 
 * nuage-openvswitch (Nuage VRS)  
 
 Also, we need to un-install OVS and Install VRS
@@ -94,9 +94,9 @@ On Undercloud, create a directory named Nuage-OSPD-Dockerfiles on undercloud and
 On the undercloud, follow Red Hat documentation and configure overcloud to use a registry. Using the registry, generate /home/stack/templates/overcloud_images.yaml environment file, which contains container images location. Using this environment file, get the release number to which container images are pointed to. 
 
 ```
-DockerAodhApiImage: registry.access.redhat.com/rhosp12/openstack-aodh-api:<release>
+DockerAodhApiImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:<release>
 example:
-DockerAodhApiImage: registry.access.redhat.com/rhosp12/openstack-aodh-api:12.0-20180104.2
+DockerAodhApiImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:12.0-20180104.2
 ```
 
 For all dockerfiles in Nuage-OSPD-Dockerfiles, change the release of the docker base image, to point to the same release as in /home/stack/templates/overcloud_images.yaml. An example is shown below
