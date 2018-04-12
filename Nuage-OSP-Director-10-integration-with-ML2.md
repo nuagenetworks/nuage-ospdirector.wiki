@@ -139,6 +139,17 @@ HorizonVhostExtraParams:
     directories: [{'path': '/usr/lib/python2.7/site-packages/nuage_horizon', 'options': ['FollowSymLinks'], 'allow_override': ['None'], 'require': 'all granted'}]
 ```
 
+### BGP PE/CE feature on VRS
+Border Gateway Protocol Provider Edge to Customer Edge (BGP PE-CE) support enables advertisement and learning of subnets for L3 overlay domain VPorts connected to external CEs that are BGP speakers. 
+To enable it, the following steps need to be executed:   
+1. For "Updating Undercloud codebase" changes, nothing additional is required
+2. For "Modification of overcloud-full image", the following nuage-bgp RPM needs to be added in addition to the RPMs mentioned  
+```
+nuage-bgp
+```
+3. Lastly for "Deploy Overcloud", nothing additional is required.
+
+
 ### ML2 and SRIOV
 This feature allows an OpenStack installation to support Single Root I/O Virtualization (SR-IOV)-attached VMs (https://wiki.openstack.org/wiki/SR-IOV-Passthrough-For-Networking) with VSP-managed VMs on the same KVM hypervisor cluster. It provides a Nuage ML2 mechanism driver that coexists with the sriovnicswitch mechanism driver.
 
