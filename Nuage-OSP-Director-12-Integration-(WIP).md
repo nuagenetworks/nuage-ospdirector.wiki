@@ -94,9 +94,9 @@ On Undercloud, create a directory named Nuage-OSPD-Dockerfiles on undercloud and
 On the undercloud, follow Red Hat documentation and configure overcloud to use a registry. Using the registry, generate /home/stack/templates/overcloud_images.yaml environment file, which contains container images location. Using this environment file, get the release number to which container images are pointed to. 
 
 ```
-DockerAodhApiImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:<release>
+DockerHeatEngineImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:<release>
 example:
-DockerAodhApiImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:12.0-20180104.2
+DockerHeatEngineImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:12.0-20180104.2
 ```
 
 For all dockerfiles in Nuage-OSPD-Dockerfiles, change the release of the docker base image, to point to the same release as in /home/stack/templates/overcloud_images.yaml. An example is shown below
