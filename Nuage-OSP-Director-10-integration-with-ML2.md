@@ -129,8 +129,9 @@ To enable it, following steps need to be executed:
 ```
 nuage-openstack-horizon
 ```
-3. Lastly for "Deploy Overcloud", the heat template `neutron-nuage-config.yaml` needs to include the following parameter value:
+3. Lastly for "Deploy Overcloud", the heat template `neutron-nuage-config.yaml` needs to include the following parameter values:
 ```
+HorizonCustomizationModule: 'nuage_horizon.customization'
 HorizonVhostExtraParams:
     add_listen: false
     priority: 10
