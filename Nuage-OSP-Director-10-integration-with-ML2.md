@@ -554,7 +554,7 @@ parameter_defaults:
   NuageStandbyController: '0.0.0.0'
   NovaOVSBridge: 'alubr0'
   NovaComputeLibvirtType: 'qemu'
-  NovaIPv6: False
+  NovaIPv6: True
   NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   NuageNovaApiEndpoint: 'internalURL'
   NuageBridgeMTU: '9000'
@@ -572,7 +572,7 @@ parameter_defaults:
   NuageStandbyController: '0.0.0.0'
   NovaOVSBridge: 'alubr0'
   NovaComputeLibvirtType: 'kvm'
-  NovaIPv6: False
+  NovaIPv6: True
   NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   NuageNovaApiEndpoint: 'internalURL'
   NuageBridgeMTU: '9000'
