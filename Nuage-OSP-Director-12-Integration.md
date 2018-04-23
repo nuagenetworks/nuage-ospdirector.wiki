@@ -327,6 +327,8 @@ Modified (changes are **marked**)
                     get_param: EC2MetadataIp
               - type: **linux_bond**
                 name: bond1
+                dns_servers:
+                  get_param: DnsServers
                 **bonding_options: 'mode=active-backup'**
                 members:
                 - type: interface
@@ -377,6 +379,8 @@ Modified (changes are **marked**)
 
 From OSPD 9 onwards, a verification step was added where the overcloud nodes will ping the gateway to verify connectivity on the external network vlan. Without this verification step the deployment would fail. This is the case in deployments with linux bonding and network isolation.
 For this verification step, the ExternalInterfaceDefaultRoute IP configured in the template network-environment.yaml should be reachable from the overcloud controller node(s) on the External API VLAN. This gateway can reside on the Undercloud as well. The gateway needs to be tagged with the same VLAN ID as that of the External API network of the controller.
+
+**Note:** ExternalInterfaceDefaultRoute IP should be able to reach outside because overcloud controller uses this IP as default route to reach Red Hat Registry to pull the overcloud container images.
 
 
 ## Overcloud Deployment commands
