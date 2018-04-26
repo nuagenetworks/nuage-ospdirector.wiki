@@ -877,10 +877,10 @@ Maps to vni_ranges in [ml2_type_vxlan] section
 The following parameters are used for setting/disabling services in undercloud's puppet code
 
 ```
-OS::TripleO::Services::NeutronEnableDHCPAgent
-OS::TripleO::Services::NeutronEnableL3Agent
-OS::TripleO::Services::NeutronEnableMetadataAgent
-OS::TripleO::Services::NeutronEnableOVSAgent
+OS::TripleO::Services::NeutronDHCPAgent
+OS::TripleO::Services::NeutronL3Agent
+OS::TripleO::Services::NeutronMetadataAgent
+OS::TripleO::Services::NeutronOVSAgent
 These parameters are used to disable the OpenStack default services as these are not used with Nuage integrated OpenStack cluster
 ```
 
