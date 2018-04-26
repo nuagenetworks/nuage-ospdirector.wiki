@@ -15,11 +15,12 @@ The OSP Director also allows partners to build their own custom container images
 
 # Integration of Nuage VSP with OSP Director
 
-For OSP Director 12, few changes are required, both for the overcloud-full.qcow2 image and the undercloud codebase as well. These changes are mentioned below and have been separated out in terms of being patched by the script or to be done manually based on the diff provided.
+For OSP Director 13, few changes are required, both for the overcloud-full.qcow2 image and the undercloud codebase as well. These changes are mentioned below and have been separated out in terms of being patched by the script or to be done manually based on the diff provided.
 
 ## Undercloud codebase changes
 
-Heat and Horizon requires some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 13 yet. The patch file will add the missing code to the tripleo-heat-templates.
+Heat and Neutron requires some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 13 yet. The diff file will guide you to add the missing code to the tripleo-heat-templates manually. 
+
 
 ## Overcloud image changes
 
@@ -59,7 +60,7 @@ For example if undercloud-ip is 192.0.2.1 then replace brctl-plane-cidr with 192
 
 ## Updating Undercloud codebase
 
-The upstream changes that are not in OSP Director 13 yet, need to be applied to the undercloud codebase. 
+The upstream changes that are not in OSP Director 13 yet, need to be applied to the undercloud codebase. The diff file can be found [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/tripleo-heat-templates-diff/diff-13). Make the required changes manually.
 
 
 ## Modify overcloud-full.qcow2 to include Nuage components
@@ -83,7 +84,7 @@ Version: OSP-Director version (13)
 
 ## Building Docker Images
 
-Download all files and folders from [here](https://github.mv.usa.alcatel.com/Integration/Nuage-OSPD-Dockerfiles/tree/master/nuage-ospd13-dockerfiles) to undercloud machine.
+Download all files and folders from [here](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD13/nuage-ospd13-dockerfiles) to undercloud machine.
 
 Open nuage_docker_config.yaml and pass values to each keys. An example of this file is shown below.
 
