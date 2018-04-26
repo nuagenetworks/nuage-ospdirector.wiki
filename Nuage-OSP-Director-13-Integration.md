@@ -83,7 +83,96 @@ Version: OSP-Director version (13)
 
 ## Building Docker Images
 
+Download all files and folders from [here](https://github.mv.usa.alcatel.com/Integration/Nuage-OSPD-Dockerfiles/tree/master/nuage-ospd13-dockerfiles) to undercloud machine.
 
+Open nuage_docker_config.yaml and pass values to each keys. An example of this file is shown below.
+
+```
+Registry: 10.31.137.88:4000/registry.distributed-ci.io
+OSPD_Version: 13
+Release: 2018-04-10.2
+EnableProxy: false
+RepoBaseUrl: http://135.227.146.166/5.2R2U1/queens
+DockerImages: 'nuage-heat-api-cfn nuage-heat-api nuage-heat-engine nuage-horizon nuage-neutron-api'
+```
+
+where:   
+Registry --> The Domain-Name/IP-Address of Registry   
+OSPD_Version --> Version of OSPD for which container images are build   
+Release --> Release number of container image in Red Hat Registry   
+EnableProxy --> To enable proxy or not   
+RepoBaseUrl --> Repo which hosts all the required Nuage packages   
+DockerImages --> Which docker images you want to build   
+
+
+Run the following comand to generate the Nuage Dockerfiles.
+
+`python generate_nuage_dockerfiles.py nuage_docker_config.yaml`
+
+Once dockerfiles are generated change the directory to nuage-dockerfiles and verify that all Nuage Dockerfiles are generated and present or not.
+
+Run the below commands to build the Nuage docker images
+
+```
+By default on undercloud, local registry will be listening on port 8787.
+Let us consider Undercloud IP as 192.0.2.1
+
+#For Nuage Heat Engine
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-heat-engine:<release> -f nuage-heat-engine-dockerfile .
+
+Example:
+docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-heat-engine:<release> -f nuage-heat-engine-dockerfile .
+
+#For Nuage Heat API and Heat API Cron because both these services point to the same docker image
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
+
+Example:
+docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
+
+#For Nuage Heat API-CFN
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+
+Example:
+docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+
+#For Nuage Horizon
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-horizon:<release> -f nuage-horizon-dockerfile .
+
+Example:
+docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-horizon:<release> -f nuage-horizon-dockerfile .
+
+#For Nuage Neutron
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-neutron-server:<release> -f nuage-neutron-server-dockerfile .
+
+Example:
+docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-neutron-server:<release> -f nuage-neutron-server-dockerfile .
+```
+
+
+During the deployment, configure the Overcloud to use the Nuage container images instead of the Red Hat registry images by pushing the build Nuage container images to local registry.
+
+```
+docker push 192.0.2.1:8787/rhosp13/openstack-nuage-heat-engine:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-nuage-horizon:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-nuage-neutron-server:<release>
+```
+
+Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon and their config docker images to one in the local registry.
+
+```
+DockerHeatApiCfnConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<release>
+DockerHeatApiCfnImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<release>
+DockerHeatApiConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release>
+DockerHeatApiImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release>
+DockerHeatConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release>
+DockerHeatEngineImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-engine:<release>
+DockerHorizonConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-horizon:<release>
+DockerHorizonImage: 192.0.2.1:8787/rhosp13/openstack-nuage-horizon:<release>
+DockerNeutronApiImage: 192.0.2.1:8787/rhosp13/openstack-nuage-neutron-server:<release>
+DockerNeutronConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-neutron-server:<release>
+```
 
 
 ## Deploy undercloud
