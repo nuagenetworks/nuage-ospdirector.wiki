@@ -65,12 +65,12 @@ The upstream changes that are not in OSP Director 13 yet, need to be applied to 
 
 ## Modify overcloud-full.qcow2 to include Nuage components
 
-The installation of packages and un-installation of OVS can be done via this [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/stopgap-script/nuage_overcloud_full_patch_13.py).
+The installation of packages and un-installation of OVS can be done via this [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/stopgap-script/nuage_overcloud_full_patch.py).
 
 The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. 
 
 The script syntax is:    
-`python nuage_overcloud_full_patch_13.py --RhelUserName='<value>' --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --RhelPool='<value>' --ImageName='<value>'  --Version=13`
+`python nuage_overcloud_full_patch_13.py --RhelUserName='<value>' --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --DCIRepoBaseUrl=http://IP/reponame --RhelPool='<value>' --ImageName='<value>'  --Version=13`
 
 This script takes in following input parameters:   
 RhelUserName: User name for the RHEL subscription   
@@ -78,6 +78,7 @@ RhelPassword: Password for the RHEL subscription
 RhelPool: RHEL Pool to subscribe to for base packages   
 RepoName: Name for the local repo hosting the Nuage RPMs   
 RepoBaseUrl: Base URL for the repo hosting the Nuage RPMs   
+DCIRepoBaseUrl: Base URL for the repo hosting the DCI RPMs   
 ImageName: Name of the qcow2 image (overcloud-full.qcow2 for example)   
 Version: OSP-Director version (13)    
 
