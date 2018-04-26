@@ -69,7 +69,7 @@ The upstream changes that are not in OSP Director 12 yet, need to be applied to 
 
 The installation of packages and un-installation of OVS can be done via this [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/image-patching/stopgap-script/nuage_overcloud_full_patch_12.py).
 
-Since the files required for configuring heat-plugin is not in the OSP-Director codebase the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/image-patching/stopgap-script/nuage_overcloud_full_patch_12.py). Copy the directory containing the 12_files and the script at [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD12/image-patching/stopgap-script).
+Since the file required for configuring heat-plugin is not in the OSP-Director codebase the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/image-patching/stopgap-script/nuage_overcloud_full_patch_12.py). Copy the directory containing the 12_files and the script at [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD12/image-patching/stopgap-script).
 
 The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. 
 
@@ -587,6 +587,12 @@ For linux bonding deployment with VLANs, following command was used for deployin
 
 **openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/docker-insecure-registry.yaml  -e /usr/share/openstack-tripleo-heat-templates/environments/network-environment.yaml -e /home/stack/templates/node-info.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/network-isolation.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/net-bond-with-vlans.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server time1.gslb.alcatel-lucent.com**
 
+### Linux bonding HA with Nuage
+
+For linux bonding deployment with VLANs, following command was used for deploying with Nuage:
+
+**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/docker-insecure-registry.yaml  -e /usr/share/openstack-tripleo-heat-templates/environments/network-environment.yaml -e /home/stack/templates/node-info.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/network-isolation.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/net-bond-with-vlans.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server time1.gslb.alcatel-lucent.com**
+
 where:   
 network-environment.yaml: Configures additional network environment variables   
 network-isolation.yaml: Enables creation of networks for isolated overcloud traffic   
@@ -759,7 +765,7 @@ parameter_defaults:
 ```
 
 
-**node-info.yaml for Non-HA**
+**node-info.yaml for Non-HA and Linux-bond Non-HA**
 
 ```
 # Compute and Controller count can be set here
@@ -769,7 +775,7 @@ parameter_defaults:
   ComputeCount: 3
 ```
 
-**node-info.yaml for HA**
+**node-info.yaml for HA and Linux-bond HA**
 
 ```
 # Compute and Controller count can be set here
