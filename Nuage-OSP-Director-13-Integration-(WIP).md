@@ -47,14 +47,31 @@ Some of the generic neutron.conf and nova.conf parameters need to be configured 
 
 ## Deploy undercloud
 
+Start following Red Hat OSPD-12 [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/12/html/director_installation_and_usage/) from Chapter 1 till disabling all the repos in Chapter 4.
+
+Now enable the below repos
+```
+sudo subscription-manager repos --enable=rhel-7-server-rpms --enable=rhel-7-server-extras-rpms --enable=rhel-7-server-rh-common-rpms --enable=rhel-ha-for-rhel-7-server-rpms 
+```
+
+Create a repo file dci.repo pointing to dci repo as shown below
+```
+[OSPD-13-DCI-Repo]
+name=ospd-13-dci-repo
+baseurl=<base-url>
+enabled=1
+gpgcheck=0
+```
+
+Again start following OSPD-12 [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/12/html/director_installation_and_usage/chap-installing_the_undercloud#sect-Registering_your_System) till the end of Chapter-4 and for extracting overcloud images use the below command.
+
+`for i in /usr/share/rhosp-director-images/overcloud-full-latest-13.0.tar /usr/share/rhosp-director-images/ironic-python-agent-latest-13.0.tar; do tar -xvf $i; done`
+
 The undercloud deployment should proceed as per the OSP Director documentation. Follow all the steps before the `openstack overcloud deploy` command.   
 
-Note: If planning on using remote-registry for overcloud container images, you have to NAT the brctl-plane cidr on the undercloud and this can be done in two ways. 
+Note: If planning on using remote-registry for overcloud container images, you have to NAT the brctl-plane cidr on the undercloud as shown below. 
 
-1) This is the preferred way, in undercloud.conf, set masquerade_network=<brctl-plane-cidr>.
-For example if undercloud-ip is 192.0.2.1 then replace brctl-plane-cidr with 192.0.2.0/24
-
-2) Or, if undercloud-ip is 192.0.2.1 then you can directly run the below command to add the iptable rule to NAT that overcloud IP's
+If undercloud-ip is 192.0.2.1 then you can directly run the below command to add the iptable rule to NAT that overcloud IP's
 
 `iptables -A POSTROUTING -t nat -s 192.0.2.0/24 -j MASQUERADE`   
 
@@ -70,7 +87,7 @@ The installation of packages and un-installation of OVS can be done via this [sc
 The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. 
 
 The script syntax is:    
-`python nuage_overcloud_full_patch_13.py --RhelUserName='<value>' --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --DCIRepoBaseUrl=http://IP/reponame --RhelPool='<value>' --ImageName='<value>'  --Version=13`
+`python nuage_overcloud_full_patch.py --RhelUserName='<value>' --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --DCIRepoBaseUrl=http://IP/reponame --RhelPool='<value>' --ImageName='<value>'  --Version=13`
 
 This script takes in following input parameters:   
 RhelUserName: User name for the RHEL subscription   
@@ -83,6 +100,84 @@ ImageName: Name of the qcow2 image (overcloud-full.qcow2 for example)
 Version: OSP-Director version (13)    
 
 
+## Preparing overcloud_images.yaml file
+
+Find the local registry ip address and port which hosts the overcloud container images and create overcloud_images.yaml file under path /home/stack/templates/. Once you know the registry and release details, replace the <local-or-remote-registry-details> and <release> in sample file with those values and copy the contents to /home/stack/templates/overcloud_images.yaml file.
+
+```
+parameter_defaults:
+  DockerAodhApiImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-api:<release>
+  DockerAodhConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-api:<release>
+  DockerAodhEvaluatorImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-evaluator:<release>
+  DockerAodhListenerImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-listener:<release>
+  DockerAodhNotifierImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-notifier:<release>
+  DockerCeilometerCentralImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-central:<release>
+  DockerCeilometerComputeImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-compute:<release>
+  DockerCeilometerConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-central:<release>
+  DockerCeilometerNotificationImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-notification:<release>
+  DockerCinderApiImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-api:<release>
+  DockerCinderBackupImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-backup:<release>
+  DockerCinderConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-api:<release>
+  DockerCinderSchedulerImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-scheduler:<release>
+  DockerCinderVolumeImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-volume:<release>
+  DockerClustercheckConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
+  DockerClustercheckImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
+  DockerCrondConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-cron:<release>
+  DockerCrondImage: <local-or-remote-registry-details>/rhosp13/openstack-cron:<release>
+  DockerGlanceApiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-glance-api:<release>
+  DockerGlanceApiImage: <local-or-remote-registry-details>/rhosp13/openstack-glance-api:<release>
+  DockerGnocchiApiImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-api:<release>
+  DockerGnocchiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-api:<release>
+  DockerGnocchiMetricdImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-metricd:<release>
+  DockerGnocchiStatsdImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-statsd:<release>
+  DockerHAProxyConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-haproxy:<release>
+  DockerHAProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-haproxy:<release>
+  DockerHeatApiCfnConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api-cfn:<release>
+  DockerHeatApiCfnImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api-cfn:<release>
+  DockerHeatApiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<release>
+  DockerHeatApiImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<release>
+  DockerHeatConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<release>
+  DockerHeatEngineImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-engine:<release>
+  DockerHorizonConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-horizon:<release>
+  DockerHorizonImage: <local-or-remote-registry-details>/rhosp13/openstack-horizon:<release>
+  DockerIscsidConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-iscsid:<release>
+  DockerIscsidImage: <local-or-remote-registry-details>/rhosp13/openstack-iscsid:<release>
+  DockerKeystoneConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-keystone:<release>
+  DockerKeystoneImage: <local-or-remote-registry-details>/rhosp13/openstack-keystone:<release>
+  DockerMemcachedConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-memcached:<release>
+  DockerMemcachedImage: <local-or-remote-registry-details>/rhosp13/openstack-memcached:<release>
+  DockerMysqlClientConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
+  DockerMysqlConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
+  DockerMysqlImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
+  DockerNeutronApiImage: <local-or-remote-registry-details>/rhosp13/openstack-neutron-server:<release>
+  DockerNeutronConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-neutron-server:<release>
+  DockerNovaApiImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<release>
+  DockerNovaComputeImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-compute:<release>
+  DockerNovaConductorImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-conductor:<release>
+  DockerNovaConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<release>
+  DockerNovaConsoleauthImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-consoleauth:<release>
+  DockerNovaLibvirtConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-compute:<release>
+  DockerNovaLibvirtImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-libvirt:<release>
+  DockerNovaMetadataImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<release>
+  DockerNovaPlacementConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-placement-api:<release>
+  DockerNovaPlacementImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-placement-api:<release>
+  DockerNovaSchedulerImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-scheduler:<release>
+  DockerNovaVncProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-novncproxy:<release>
+  DockerOpenvswitchImage: <local-or-remote-registry-details>/rhosp13/openstack-neutron-openvswitch-agent
+  DockerPankoApiImage: <local-or-remote-registry-details>/rhosp13/openstack-panko-api:<release>
+  DockerPankoConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-panko-api:<release>
+  DockerRabbitmqConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-rabbitmq:<release>
+  DockerRabbitmqImage: <local-or-remote-registry-details>/rhosp13/openstack-rabbitmq:<release>
+  DockerRedisConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-redis:<release>
+  DockerRedisImage: <local-or-remote-registry-details>/rhosp13/openstack-redis:<release>
+  DockerSwiftAccountImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-account:<release>
+  DockerSwiftConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-proxy-server:<release>
+  DockerSwiftContainerImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-container:<release>
+  DockerSwiftObjectImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-object:<release>
+  DockerSwiftProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-proxy-server:<release>
+```
+
+
 ## Building Docker Images
 
 Download all files and folders from [here](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD13/nuage-ospd13-dockerfiles) to undercloud machine.
@@ -90,21 +185,21 @@ Download all files and folders from [here](https://github.com/nuagenetworks/nuag
 Open nuage_docker_config.yaml and pass values to each keys. An example of this file is shown below.
 
 ```
-Registry: 10.31.137.88:4000/registry.distributed-ci.io
+Registry: <local-or-remote-registry-details>
 OSPD_Version: 13
-Release: 2018-04-10.2
+Release: <Release-Number>
 EnableProxy: false
-RepoBaseUrl: http://135.227.146.166/5.2R2U1/queens
-DockerImages: 'nuage-heat-api-cfn nuage-heat-api nuage-heat-engine nuage-horizon nuage-neutron-api'
+RepoBaseUrl: <base-url>
+DockerImages: 'nuage-heat-api-cfn nuage-heat-api nuage-heat-engine nuage-horizon nuage-neutron-server'
 ```
 
 where:   
-Registry --> The Domain-Name/IP-Address of Registry   
+Registry --> The Domain-Name or IP-Address:Port of Registry   
 OSPD_Version --> Version of OSPD for which container images are build   
 Release --> Release number of container image in Red Hat Registry   
 EnableProxy --> To enable proxy or not   
 RepoBaseUrl --> Repo which hosts all the required Nuage packages   
-DockerImages --> Which docker images you want to build   
+DockerImages --> Docker image names you want to build separated by space   
 
 
 Run the following comand to generate the Nuage Dockerfiles.
@@ -212,7 +307,11 @@ For Virtual deployment, need to add --libvirt-type parameter as:
 
 **openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
 
-
+where:   
+neutron-nuage-config.yaml is Controller specific parameter values   
+nova-nuage-config.yaml is Compute specific parameter values   
+docker-insecure-registry.yaml contains all local registry IPs and Ports for Insecure Registry parameter   
+node-info.yaml is Information specifies count and flavor for Controller and Compute nodes.   
 
 ## Sample Templates
 
@@ -286,11 +385,19 @@ parameter_defaults:
 ```
 
 
-**docker-insecure-registry.yaml**
+**docker-insecure-registry.yaml for 1 local registry**
 
 ```
 parameter_defaults:
   DockerInsecureRegistryAddress: ['192.0.2.1:8787']
+```
+
+
+**docker-insecure-registry.yaml for 2 or more local registry**
+
+```
+parameter_defaults:
+  DockerInsecureRegistryAddress: ['192.0.2.1:8787','192.0.2.2:8787']
 ```
 
 
