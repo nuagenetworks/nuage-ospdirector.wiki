@@ -187,7 +187,7 @@ For an Openstack installation, a CMS (Cloud Management System) ID needs to be ge
 
 Steps to generate it:
 
-* Copy the [folder](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD12/generate-cms-id) to a machine that can reach VSD (typically the undercloud node)
+* Copy the [folder](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD13/generate-cms-id) to a machine that can reach VSD (typically the undercloud node)
 * From the folder run the following command to generate CMS_ID:
 
 ```
