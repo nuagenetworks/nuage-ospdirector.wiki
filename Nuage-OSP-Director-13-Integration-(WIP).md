@@ -19,7 +19,7 @@ For OSP Director 13, few changes are required, both for the overcloud-full.qcow2
 
 ## Undercloud codebase changes
 
-Heat and Neutron requires some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 13 yet. The diff file will guide you to add the missing code to the tripleo-heat-templates manually. 
+Heat and Neutron requires some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 13 yet. These changes are not present in OSP-Director 13 yet. The patch file will add the missing code to the tripleo-heat-templates.
 
 
 ## Overcloud image changes
@@ -60,7 +60,7 @@ For example if undercloud-ip is 192.0.2.1 then replace brctl-plane-cidr with 192
 
 ## Updating Undercloud codebase
 
-The upstream changes that are not in OSP Director 13 yet, need to be applied to the undercloud codebase. The diff file can be found [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/tripleo-heat-templates-diff/diff-13). Make the required changes manually.
+The upstream changes that are not in OSP Director 13 yet, need to be applied to the undercloud codebase. These changes are provided in the diff file at [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/tripleo-heat-templates-diff/). This contains the diff_OSPD13_8.0.2-0.20180327213843 file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/tripleo-heat-templates-diff/README.md).
 
 
 ## Modify overcloud-full.qcow2 to include Nuage components
