@@ -63,7 +63,7 @@ For example if undercloud-ip is 192.0.2.1 then replace brctl-plane-cidr with 192
 
 ## Updating Undercloud codebase
 
-The upstream changes that are not in OSP Director 12 yet, need to be applied to the undercloud codebase. These changes are provided in the diff file at [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/tripleo-heat-templates-diff/diff_OSPD12_7.0.3-22). This contains the diff_OSPD12_7.0.3-22 file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/tripleo-heat-templates-diff/README.md).
+The upstream changes that are not in OSP Director 12 yet, need to be applied to the undercloud codebase. These changes are provided in the diff file at [link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/tripleo-heat-templates-diff). This contains multiple **diff_OSPD12** file containing the differences that need to be applied. The steps for applying this patch are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD12/tripleo-heat-templates-diff/README.md).
 
 ## Modify overcloud-full.qcow2 to include Nuage components
 
