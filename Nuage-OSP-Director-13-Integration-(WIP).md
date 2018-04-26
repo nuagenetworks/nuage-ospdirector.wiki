@@ -120,60 +120,60 @@ By default on undercloud, local registry will be listening on port 8787.
 Let us consider Undercloud IP as 192.0.2.1
 
 #For Nuage Heat Engine
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-heat-engine:<release> -f nuage-heat-engine-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-engine:<release> -f nuage-heat-engine-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-heat-engine:<release> -f nuage-heat-engine-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-engine:<release> -f nuage-heat-engine-dockerfile .
 
 #For Nuage Heat API and Heat API Cron because both these services point to the same docker image
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-api:<release> -f nuage-heat-api-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-api:<release> -f nuage-heat-api-dockerfile .
 
 #For Nuage Heat API-CFN
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
 
 #For Nuage Horizon
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-horizon:<release> -f nuage-horizon-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-horizon:<release> -f nuage-horizon-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-horizon:<release> -f nuage-horizon-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-horizon:<release> -f nuage-horizon-dockerfile .
 
 #For Nuage Neutron
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-nuage-neutron-server:<release> -f nuage-neutron-server-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-neutron-server:<release> -f nuage-neutron-server-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-nuage-neutron-server:<release> -f nuage-neutron-server-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release> -f nuage-neutron-server-dockerfile .
 ```
 
 
-During the deployment, configure the Overcloud to use the Nuage container images instead of the Red Hat registry images by pushing the build Nuage container images to local registry.
+6) During the deployment, configure the Overcloud to use the Nuage container images instead of the Red Hat registry images by pushing the build Nuage container images to local registry.
 
 ```
-docker push 192.0.2.1:8787/rhosp13/openstack-nuage-heat-engine:<release>
-docker push 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release>
-docker push 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<release>
-docker push 192.0.2.1:8787/rhosp13/openstack-nuage-horizon:<release>
-docker push 192.0.2.1:8787/rhosp13/openstack-nuage-neutron-server:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-heat-engine:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-heat-api:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-horizon:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release>
 ```
 
-Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon and their config docker images to one in the local registry.
+7) Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon and their config docker images to one in the local registry.
 
 ```
-DockerHeatApiCfnConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<release>
-DockerHeatApiCfnImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<release>
-DockerHeatApiConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release>
-DockerHeatApiImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release>
-DockerHeatConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-api:<release>
-DockerHeatEngineImage: 192.0.2.1:8787/rhosp13/openstack-nuage-heat-engine:<release>
-DockerHorizonConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-horizon:<release>
-DockerHorizonImage: 192.0.2.1:8787/rhosp13/openstack-nuage-horizon:<release>
-DockerNeutronApiImage: 192.0.2.1:8787/rhosp13/openstack-nuage-neutron-server:<release>
-DockerNeutronConfigImage: 192.0.2.1:8787/rhosp13/openstack-nuage-neutron-server:<release>
+DockerHeatApiCfnConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release>
+DockerHeatApiCfnImage: 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release>
+DockerHeatApiConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<release>
+DockerHeatApiImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<release>
+DockerHeatConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<release>
+DockerHeatEngineImage: 192.0.2.1:8787/rhosp13/openstack-heat-engine:<release>
+DockerHorizonConfigImage: 192.0.2.1:8787/rhosp13/openstack-horizon:<release>
+DockerHorizonImage: 192.0.2.1:8787/rhosp13/openstack-horizon:<release>
+DockerNeutronApiImage: 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release>
+DockerNeutronConfigImage: 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release>
 ```
 
 
