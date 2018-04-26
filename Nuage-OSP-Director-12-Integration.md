@@ -578,7 +578,7 @@ For Virtual deployment, need to add --libvirt-type parameter as:
 where:   
 neutron-nuage-config.yaml is Controller specific parameter values   
 nova-nuage-config.yaml is Compute specific parameter values      
-docker-insecure-registry.yaml is IP and Port for Insecure Registry parameter   
+docker-insecure-registry.yaml contains all local registry IPs and Ports for Insecure Registry parameter   
 node-info.yaml is Information specifies count and flavor for Controller and Compute nodes.   
 
 ### Linux bonding Non-HA with Nuage
@@ -599,7 +599,7 @@ network-isolation.yaml: Enables creation of networks for isolated overcloud traf
 net-bond-with-vlans.yaml: Configures an IP address and a pair of bonded nics on each network   
 neutron-nuage-config.yaml is Controller specific parameter values   
 nova-nuage-config.yaml is Compute specific parameter values   
-docker-insecure-registry.yaml is IP and Port for Insecure Registry parameter   
+docker-insecure-registry.yaml contains all local registry IPs and Ports for Insecure Registry parameter   
 node-info.yaml is Information specifies count and flavor for Controller and Compute nodes.   
 
 
