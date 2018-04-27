@@ -256,7 +256,7 @@ docker push 192.0.2.1:8787/rhosp13/openstack-horizon:<release>
 docker push 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release>
 ```
 
-7) Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon and their config docker images to one in the local registry.
+7) Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, neutron and their config docker images to one in the local registry.
 
 ```
 DockerHeatApiCfnConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release>
