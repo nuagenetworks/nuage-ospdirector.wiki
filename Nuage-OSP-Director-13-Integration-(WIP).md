@@ -397,7 +397,7 @@ parameter_defaults:
 
 ```
 parameter_defaults:
-  DockerInsecureRegistryAddress: ['192.0.2.1:8787','192.0.2.2:8787']
+  DockerInsecureRegistryAddress: ['IP1:Port2','IP2:Port2']
 ```
 
 
