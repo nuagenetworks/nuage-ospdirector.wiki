@@ -207,6 +207,12 @@ If the registry where the overcloud images are being hosted is an insecure regis
 INSECURE_REGISTRY="--insecure-registry <IP1:port1> --insecure-registry <IP2:port2>"
 ```
 
+After the change reload the daemon and restart docker as shown below
+```
+systemctl daemon-reload
+systemctl restart docker
+```
+
 Run the following comand to generate the Nuage Dockerfiles.
 
 `python generate_nuage_dockerfiles.py nuage_docker_config.yaml`
