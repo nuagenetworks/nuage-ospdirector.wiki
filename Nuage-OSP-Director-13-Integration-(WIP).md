@@ -202,6 +202,11 @@ RepoBaseUrl --> Repo which hosts all the required Nuage packages
 DockerImages --> Docker image names you want to build separated by space   
 
 
+If the registry where the overcloud images are being hosted is an insecure registry, then append the registry IP and port to "INSECURE_REGISTRY" option in /etc/sysconfig/docker as shown below
+```
+INSECURE_REGISTRY="--insecure-registry <IP1:port1> --insecure-registry <IP2:port2>"
+```
+
 Run the following comand to generate the Nuage Dockerfiles.
 
 `python generate_nuage_dockerfiles.py nuage_docker_config.yaml`
