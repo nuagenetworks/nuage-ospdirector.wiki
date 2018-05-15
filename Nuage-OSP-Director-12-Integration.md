@@ -91,18 +91,18 @@ Version: OSP-Director version (12)
 
 On Undercloud, create a directory named Nuage-OSPD-Dockerfiles on undercloud and copy all dockerfiles and nuage.repo file from this [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD12/nuage-ospd12-dockerfiles) to Nuage-OSPD-Dockerfiles.
 
-On the undercloud, follow Red Hat documentation and configure overcloud to use a registry. Using the registry, generate /home/stack/templates/overcloud_images.yaml environment file, which contains container images location. Using this environment file, get the release number to which container images are pointed to. 
+On the undercloud, follow Red Hat documentation and configure overcloud to use a registry. Using the registry, generate /home/stack/templates/overcloud_images.yaml environment file, which contains container images location. Using this environment file, get the tag to which container images are pointed to. 
 
 ```
-DockerHeatEngineImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:<release>
+DockerHeatEngineImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:<tag>
 example:
 DockerHeatEngineImage: registry.access.redhat.com/rhosp12/openstack-heat-engine:12.0-20180104.2
 ```
 
-For all dockerfiles in Nuage-OSPD-Dockerfiles, change the release of the docker base image, to point to the same release as in /home/stack/templates/overcloud_images.yaml. An example is shown below
+For all dockerfiles in Nuage-OSPD-Dockerfiles, change the tag of the docker base image, to point to the same tag as in /home/stack/templates/overcloud_images.yaml. An example is shown below
 
 ```
-FROM <docker-image-name>:<release>
+FROM <docker-image-name>:<tag>
 example:
 FROM registry.access.redhat.com/rhosp12/openstack-heat-engine:12.0-20180104.2
 ```
@@ -120,25 +120,25 @@ By default on undercloud, local registry will be listening on port 8787.
 Let us consider Undercloud IP as 192.0.2.1
 
 #For Nuage Heat Engine
-docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-engine:<release> -f nuage-heat-engine-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
 
 Example:
 docker build -t 192.0.2.1:8787/rhosp12/openstack-nuage-heat-engine:12.0-20180104.2 -f nuage-heat-engine-dockerfile .
 
 #For Nuage Heat API and Heat API Cron because both these services point to the same docker image
-docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-api:<release> -f nuage-heat-api-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-api:<tag> -f nuage-heat-api-dockerfile .
 
 Example:
 docker build -t 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api:12.0-20180104.2 -f nuage-heat-api-dockerfile .
 
 #For Nuage Heat API-CFN
-docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
 
 Example:
 docker build -t 192.0.2.1:8787/rhosp12/openstack-nuage-heat-api-cfn:12.0-20180104.2 -f nuage-heat-api-cfn-dockerfile .
 
 #For Nuage Horizon
-docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-horizon:<release> -f nuage-horizon-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp12/openstack-nuage-horizon:<tag> -f nuage-horizon-dockerfile .
 
 Example:
 docker build -t 192.0.2.1:8787/rhosp12/openstack-nuage-horizon:12.0-20180104.2 -f nuage-horizon-dockerfile .
