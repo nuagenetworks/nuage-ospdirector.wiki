@@ -102,79 +102,79 @@ Version: OSP-Director version (13)
 
 ## Preparing overcloud_images.yaml file
 
-Find the local registry ip address and port which hosts the overcloud container images and create overcloud_images.yaml file under path /home/stack/templates/. Once you know the registry and release details, replace the <local-or-remote-registry-details> and <release> in sample file with those values and copy the contents to /home/stack/templates/overcloud_images.yaml file.
+Find the local registry ip address and port which hosts the overcloud container images and create overcloud_images.yaml file under path /home/stack/templates/. Once you know the registry and tag details, replace the <local-or-remote-registry-details> and <tag> in sample file with those values and copy the contents to /home/stack/templates/overcloud_images.yaml file.
 
 ```
 parameter_defaults:
-  DockerAodhApiImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-api:<release>
-  DockerAodhConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-api:<release>
-  DockerAodhEvaluatorImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-evaluator:<release>
-  DockerAodhListenerImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-listener:<release>
-  DockerAodhNotifierImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-notifier:<release>
-  DockerCeilometerCentralImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-central:<release>
-  DockerCeilometerComputeImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-compute:<release>
-  DockerCeilometerConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-central:<release>
-  DockerCeilometerNotificationImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-notification:<release>
-  DockerCinderApiImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-api:<release>
-  DockerCinderBackupImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-backup:<release>
-  DockerCinderConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-api:<release>
-  DockerCinderSchedulerImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-scheduler:<release>
-  DockerCinderVolumeImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-volume:<release>
-  DockerClustercheckConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
-  DockerClustercheckImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
-  DockerCrondConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-cron:<release>
-  DockerCrondImage: <local-or-remote-registry-details>/rhosp13/openstack-cron:<release>
-  DockerGlanceApiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-glance-api:<release>
-  DockerGlanceApiImage: <local-or-remote-registry-details>/rhosp13/openstack-glance-api:<release>
-  DockerGnocchiApiImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-api:<release>
-  DockerGnocchiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-api:<release>
-  DockerGnocchiMetricdImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-metricd:<release>
-  DockerGnocchiStatsdImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-statsd:<release>
-  DockerHAProxyConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-haproxy:<release>
-  DockerHAProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-haproxy:<release>
-  DockerHeatApiCfnConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api-cfn:<release>
-  DockerHeatApiCfnImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api-cfn:<release>
-  DockerHeatApiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<release>
-  DockerHeatApiImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<release>
-  DockerHeatConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<release>
-  DockerHeatEngineImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-engine:<release>
-  DockerHorizonConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-horizon:<release>
-  DockerHorizonImage: <local-or-remote-registry-details>/rhosp13/openstack-horizon:<release>
-  DockerIscsidConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-iscsid:<release>
-  DockerIscsidImage: <local-or-remote-registry-details>/rhosp13/openstack-iscsid:<release>
-  DockerKeystoneConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-keystone:<release>
-  DockerKeystoneImage: <local-or-remote-registry-details>/rhosp13/openstack-keystone:<release>
-  DockerMemcachedConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-memcached:<release>
-  DockerMemcachedImage: <local-or-remote-registry-details>/rhosp13/openstack-memcached:<release>
-  DockerMysqlClientConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
-  DockerMysqlConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
-  DockerMysqlImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<release>
-  DockerNeutronApiImage: <local-or-remote-registry-details>/rhosp13/openstack-neutron-server:<release>
-  DockerNeutronConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-neutron-server:<release>
-  DockerNovaApiImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<release>
-  DockerNovaComputeImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-compute:<release>
-  DockerNovaConductorImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-conductor:<release>
-  DockerNovaConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<release>
-  DockerNovaConsoleauthImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-consoleauth:<release>
-  DockerNovaLibvirtConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-compute:<release>
-  DockerNovaLibvirtImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-libvirt:<release>
-  DockerNovaMetadataImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<release>
-  DockerNovaPlacementConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-placement-api:<release>
-  DockerNovaPlacementImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-placement-api:<release>
-  DockerNovaSchedulerImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-scheduler:<release>
-  DockerNovaVncProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-novncproxy:<release>
+  DockerAodhApiImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-api:<tag>
+  DockerAodhConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-api:<tag>
+  DockerAodhEvaluatorImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-evaluator:<tag>
+  DockerAodhListenerImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-listener:<tag>
+  DockerAodhNotifierImage: <local-or-remote-registry-details>/rhosp13/openstack-aodh-notifier:<tag>
+  DockerCeilometerCentralImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-central:<tag>
+  DockerCeilometerComputeImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-compute:<tag>
+  DockerCeilometerConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-central:<tag>
+  DockerCeilometerNotificationImage: <local-or-remote-registry-details>/rhosp13/openstack-ceilometer-notification:<tag>
+  DockerCinderApiImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-api:<tag>
+  DockerCinderBackupImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-backup:<tag>
+  DockerCinderConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-api:<tag>
+  DockerCinderSchedulerImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-scheduler:<tag>
+  DockerCinderVolumeImage: <local-or-remote-registry-details>/rhosp13/openstack-cinder-volume:<tag>
+  DockerClustercheckConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<tag>
+  DockerClustercheckImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<tag>
+  DockerCrondConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-cron:<tag>
+  DockerCrondImage: <local-or-remote-registry-details>/rhosp13/openstack-cron:<tag>
+  DockerGlanceApiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-glance-api:<tag>
+  DockerGlanceApiImage: <local-or-remote-registry-details>/rhosp13/openstack-glance-api:<tag>
+  DockerGnocchiApiImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-api:<tag>
+  DockerGnocchiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-api:<tag>
+  DockerGnocchiMetricdImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-metricd:<tag>
+  DockerGnocchiStatsdImage: <local-or-remote-registry-details>/rhosp13/openstack-gnocchi-statsd:<tag>
+  DockerHAProxyConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-haproxy:<tag>
+  DockerHAProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-haproxy:<tag>
+  DockerHeatApiCfnConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api-cfn:<tag>
+  DockerHeatApiCfnImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api-cfn:<tag>
+  DockerHeatApiConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<tag>
+  DockerHeatApiImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<tag>
+  DockerHeatConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-api:<tag>
+  DockerHeatEngineImage: <local-or-remote-registry-details>/rhosp13/openstack-heat-engine:<tag>
+  DockerHorizonConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-horizon:<tag>
+  DockerHorizonImage: <local-or-remote-registry-details>/rhosp13/openstack-horizon:<tag>
+  DockerIscsidConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-iscsid:<tag>
+  DockerIscsidImage: <local-or-remote-registry-details>/rhosp13/openstack-iscsid:<tag>
+  DockerKeystoneConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-keystone:<tag>
+  DockerKeystoneImage: <local-or-remote-registry-details>/rhosp13/openstack-keystone:<tag>
+  DockerMemcachedConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-memcached:<tag>
+  DockerMemcachedImage: <local-or-remote-registry-details>/rhosp13/openstack-memcached:<tag>
+  DockerMysqlClientConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<tag>
+  DockerMysqlConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<tag>
+  DockerMysqlImage: <local-or-remote-registry-details>/rhosp13/openstack-mariadb:<tag>
+  DockerNeutronApiImage: <local-or-remote-registry-details>/rhosp13/openstack-neutron-server:<tag>
+  DockerNeutronConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-neutron-server:<tag>
+  DockerNovaApiImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<tag>
+  DockerNovaComputeImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-compute:<tag>
+  DockerNovaConductorImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-conductor:<tag>
+  DockerNovaConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<tag>
+  DockerNovaConsoleauthImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-consoleauth:<tag>
+  DockerNovaLibvirtConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-compute:<tag>
+  DockerNovaLibvirtImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-libvirt:<tag>
+  DockerNovaMetadataImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-api:<tag>
+  DockerNovaPlacementConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-placement-api:<tag>
+  DockerNovaPlacementImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-placement-api:<tag>
+  DockerNovaSchedulerImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-scheduler:<tag>
+  DockerNovaVncProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-nova-novncproxy:<tag>
   DockerOpenvswitchImage: <local-or-remote-registry-details>/rhosp13/openstack-neutron-openvswitch-agent
-  DockerPankoApiImage: <local-or-remote-registry-details>/rhosp13/openstack-panko-api:<release>
-  DockerPankoConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-panko-api:<release>
-  DockerRabbitmqConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-rabbitmq:<release>
-  DockerRabbitmqImage: <local-or-remote-registry-details>/rhosp13/openstack-rabbitmq:<release>
-  DockerRedisConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-redis:<release>
-  DockerRedisImage: <local-or-remote-registry-details>/rhosp13/openstack-redis:<release>
-  DockerSwiftAccountImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-account:<release>
-  DockerSwiftConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-proxy-server:<release>
-  DockerSwiftContainerImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-container:<release>
-  DockerSwiftObjectImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-object:<release>
-  DockerSwiftProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-proxy-server:<release>
+  DockerPankoApiImage: <local-or-remote-registry-details>/rhosp13/openstack-panko-api:<tag>
+  DockerPankoConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-panko-api:<tag>
+  DockerRabbitmqConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-rabbitmq:<tag>
+  DockerRabbitmqImage: <local-or-remote-registry-details>/rhosp13/openstack-rabbitmq:<tag>
+  DockerRedisConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-redis:<tag>
+  DockerRedisImage: <local-or-remote-registry-details>/rhosp13/openstack-redis:<tag>
+  DockerSwiftAccountImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-account:<tag>
+  DockerSwiftConfigImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-proxy-server:<tag>
+  DockerSwiftContainerImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-container:<tag>
+  DockerSwiftObjectImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-object:<tag>
+  DockerSwiftProxyImage: <local-or-remote-registry-details>/rhosp13/openstack-swift-proxy-server:<tag>
 ```
 
 
@@ -187,7 +187,7 @@ Open nuage_docker_config.yaml and pass values to each keys. An example of this f
 ```
 Registry: <local-or-remote-registry-details>
 OSPD_Version: 13
-Release: <Release-Number>
+Tag: <tag>
 EnableProxy: false
 RepoBaseUrl: <base-url>
 DockerImages: 'nuage-heat-api-cfn nuage-heat-api nuage-heat-engine nuage-horizon nuage-neutron-server'
@@ -196,7 +196,7 @@ DockerImages: 'nuage-heat-api-cfn nuage-heat-api nuage-heat-engine nuage-horizon
 where:   
 Registry --> The Domain-Name or IP-Address:Port of Registry   
 OSPD_Version --> Version of OSPD for which container images are build   
-Release --> Release number of container image in Red Hat Registry   
+Tag --> Tag of container image in Red Hat Registry   
 EnableProxy --> To enable proxy or not   
 RepoBaseUrl --> Repo which hosts all the required Nuage packages   
 DockerImages --> Docker image names you want to build separated by space   
@@ -226,60 +226,60 @@ By default on undercloud, local registry will be listening on port 8787.
 Let us consider Undercloud IP as 192.0.2.1
 
 #For Nuage Heat Engine
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-engine:<release> -f nuage-heat-engine-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-engine:<release> -f nuage-heat-engine-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
 
 #For Nuage Heat API and Heat API Cron because both these services point to the same docker image
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-api:<release> -f nuage-heat-api-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-api:<release> -f nuage-heat-api-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
 
 #For Nuage Heat API-CFN
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release> -f nuage-heat-api-cfn-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
 
 #For Nuage Horizon
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-horizon:<release> -f nuage-horizon-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-horizon:<release> -f nuage-horizon-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
 
 #For Nuage Neutron
-docker build -t <undercloud-ip>:8787/rhosp13/openstack-neutron-server:<release> -f nuage-neutron-server-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release> -f nuage-neutron-server-dockerfile .
+docker build -t 192.0.2.1:8787/rhosp13/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
 ```
 
 
 6) During the deployment, configure the Overcloud to use the Nuage container images instead of the Red Hat registry images by pushing the build Nuage container images to local registry.
 
 ```
-docker push 192.0.2.1:8787/rhosp13/openstack-heat-engine:<release>
-docker push 192.0.2.1:8787/rhosp13/openstack-heat-api:<release>
-docker push 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release>
-docker push 192.0.2.1:8787/rhosp13/openstack-horizon:<release>
-docker push 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release>
+docker push 192.0.2.1:8787/rhosp13/openstack-heat-engine:<tag>
+docker push 192.0.2.1:8787/rhosp13/openstack-heat-api:<tag>
+docker push 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<tag>
+docker push 192.0.2.1:8787/rhosp13/openstack-horizon:<tag>
+docker push 192.0.2.1:8787/rhosp13/openstack-neutron-server:<tag>
 ```
 
 7) Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, neutron and their config docker images to one in the local registry.
 
 ```
-DockerHeatApiCfnConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release>
-DockerHeatApiCfnImage: 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<release>
-DockerHeatApiConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<release>
-DockerHeatApiImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<release>
-DockerHeatConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<release>
-DockerHeatEngineImage: 192.0.2.1:8787/rhosp13/openstack-heat-engine:<release>
-DockerHorizonConfigImage: 192.0.2.1:8787/rhosp13/openstack-horizon:<release>
-DockerHorizonImage: 192.0.2.1:8787/rhosp13/openstack-horizon:<release>
-DockerNeutronApiImage: 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release>
-DockerNeutronConfigImage: 192.0.2.1:8787/rhosp13/openstack-neutron-server:<release>
+DockerHeatApiCfnConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<tag>
+DockerHeatApiCfnImage: 192.0.2.1:8787/rhosp13/openstack-heat-api-cfn:<tag>
+DockerHeatApiConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<tag>
+DockerHeatApiImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<tag>
+DockerHeatConfigImage: 192.0.2.1:8787/rhosp13/openstack-heat-api:<tag>
+DockerHeatEngineImage: 192.0.2.1:8787/rhosp13/openstack-heat-engine:<tag>
+DockerHorizonConfigImage: 192.0.2.1:8787/rhosp13/openstack-horizon:<tag>
+DockerHorizonImage: 192.0.2.1:8787/rhosp13/openstack-horizon:<tag>
+DockerNeutronApiImage: 192.0.2.1:8787/rhosp13/openstack-neutron-server:<tag>
+DockerNeutronConfigImage: 192.0.2.1:8787/rhosp13/openstack-neutron-server:<tag>
 ```
 
 
