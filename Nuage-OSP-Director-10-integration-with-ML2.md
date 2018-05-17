@@ -144,7 +144,7 @@ HorizonVhostExtraParams:
 Border Gateway Protocol Provider Edge to Customer Edge (BGP PE-CE) support enables advertisement and learning of subnets for L3 overlay domain VPorts connected to external CEs that are BGP speakers. 
 To enable it, the following steps need to be executed:   
 1. For "Updating Undercloud codebase" changes, nothing additional is required
-2. For "Modification of overcloud-full image", the following nuage-bgp RPM needs to be added in addition to the RPMs mentioned  
+2. For "Modification of overcloud-full image", the following nuage-bgp RPM needs to be added in addition to the RPMs mentioned under NUAGE_VRS_PACKAGE in the image patching script.
 ```
 nuage-bgp
 ```
