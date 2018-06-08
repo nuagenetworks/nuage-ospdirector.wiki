@@ -329,7 +329,7 @@ Modified (changes are **marked**)
                 name: bond1
                 dns_servers:
                   get_param: DnsServers
-                **bonding_options: 'mode=active-backup'**
+              **bonding_options: 'mode=active-backup'**
                 members:
                 - type: interface
                   name: **eno2**
