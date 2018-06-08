@@ -51,9 +51,9 @@ The undercloud deployment should proceed as per the OSP Director [documentation]
 
 Note: If planning on using remote-registry for overcloud container images, you have to NAT the brctl-plane cidr on the undercloud as shown below. 
 
-If undercloud-ip is 192.0.2.1 then you can directly run the below command to add the iptable rule to NAT that overcloud IP's
+If undercloud-ip is 192.168.24.1 then you can directly run the below command to add the iptable rule to NAT that overcloud IP's
 
-`iptables -A POSTROUTING -t nat -s 192.0.2.0/24 -j MASQUERADE`   
+`iptables -A POSTROUTING -t nat -s 192.168.24.1/24 -j MASQUERADE`   
 
 
 ## Updating Undercloud codebase
@@ -120,63 +120,63 @@ Run the below commands to build the Nuage docker images
 
 ```
 By default on undercloud, local registry will be listening on port 8787.
-Let us consider Undercloud IP as 192.0.2.1
+Let us consider Undercloud IP as 192.168.24.1
 
 #For Nuage Heat Engine
 docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13-beta/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
 
 #For Nuage Heat API and Heat API Cron because both these services point to the same docker image
 docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13-beta/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
 
 #For Nuage Heat API-CFN
 docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
 
 #For Nuage Horizon
 docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13-beta/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
 
 #For Nuage Neutron
 docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
 
 Example:
-docker build -t 192.0.2.1:8787/rhosp13-beta/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
 ```
 
 
 6) During the deployment, configure the Overcloud to use the Nuage container images instead of the Red Hat registry images by pushing the build Nuage container images to local registry.
 
 ```
-docker push 192.0.2.1:8787/rhosp13-beta/openstack-heat-engine:<tag>
-docker push 192.0.2.1:8787/rhosp13-beta/openstack-heat-api:<tag>
-docker push 192.0.2.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
-docker push 192.0.2.1:8787/rhosp13-beta/openstack-horizon:<tag>
-docker push 192.0.2.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
+docker push 192.168.24.1:8787/rhosp13-beta/openstack-heat-engine:<tag>
+docker push 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag>
+docker push 192.168.24.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
+docker push 192.168.24.1:8787/rhosp13-beta/openstack-horizon:<tag>
+docker push 192.168.24.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
 ```
 
 7) Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, neutron and their config docker images to one in the local registry.
 
 ```
-DockerHeatApiCfnConfigImage: 192.0.2.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
-DockerHeatApiCfnImage: 192.0.2.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
-DockerHeatApiConfigImage: 192.0.2.1:8787/rhosp13-beta/openstack-heat-api:<tag>
-DockerHeatApiImage: 192.0.2.1:8787/rhosp13-beta/openstack-heat-api:<tag>
-DockerHeatConfigImage: 192.0.2.1:8787/rhosp13-beta/openstack-heat-api:<tag>
-DockerHeatEngineImage: 192.0.2.1:8787/rhosp13-beta/openstack-heat-engine:<tag>
-DockerHorizonConfigImage: 192.0.2.1:8787/rhosp13-beta/openstack-horizon:<tag>
-DockerHorizonImage: 192.0.2.1:8787/rhosp13-beta/openstack-horizon:<tag>
-DockerNeutronApiImage: 192.0.2.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
-DockerNeutronConfigImage: 192.0.2.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
+DockerHeatApiCfnConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
+DockerHeatApiCfnImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
+DockerHeatApiConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag>
+DockerHeatApiImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag>
+DockerHeatConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag>
+DockerHeatEngineImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-engine:<tag>
+DockerHorizonConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-horizon:<tag>
+DockerHorizonImage: 192.168.24.1:8787/rhosp13-beta/openstack-horizon:<tag>
+DockerNeutronApiImage: 192.168.24.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
+DockerNeutronConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
 ```
 
 
@@ -199,23 +199,268 @@ python configure_vsd_cms_id.py --server 0.0.0.0:0 --serverauth username:password
 * This generated cms_id needs to be added to neutron-nuage-config.yaml template file for the parameter NeutronNuageCMSId.
 
 
+## Optional Features
+
+### Linux bonding with VLANs
+
+Edit network-environment.j2.yaml file in /usr/share/openstack-tripleo-heat-templates/environments/. The sample is provided in the "Sample Templates" section
+
+Nuage uses default linux bridge and linux bonds. For this to take effect, following network file is changed.
+
+```
+/usr/share/openstack-tripleo-heat-templates/network/config/bond-with-vlans/role.role.j2.yaml
+```
+
+The changes that are required are:
+
+1. Remove ovs_bridge and move the containing members one level up
+2. Change ovs_bond to linux_bond with the right bonding_options (For example, bonding_options: 'mode=active-backup')
+3. Change the interface names under network_config and linux_bond to reflect the interface names of the baremetal machines that are being used.
+4. Add "device" option to the vlans
+
+```
+Example for /usr/share/openstack-tripleo-heat-templates/network/config/bond-with-vlans/role.role.j2.yaml
+
+========
+Original
+========
+resources:
+  OsNetConfigImpl:
+    type: OS::Heat::SoftwareConfig
+    properties:
+      group: script
+      config:
+        str_replace:
+          template:
+            get_file: ../../scripts/run-os-net-config.sh
+          params:
+            $network_config:
+              network_config:
+              - type: interface
+                name: nic1
+                use_dhcp: false
+                addresses:
+                - ip_netmask:
+                    list_join:
+                    - /
+                    - - get_param: ControlPlaneIp
+                      - get_param: ControlPlaneSubnetCidr
+                routes:
+                - ip_netmask: 169.254.169.254/32
+                  next_hop:
+                    get_param: EC2MetadataIp
+{%- if role.default_route_networks is not defined or 'ControlPlane' in role.default_route_networks %}
+                - default: true
+                  next_hop:
+                    get_param: ControlPlaneDefaultRoute
+{%- endif %}
+{%- if role.name != 'ComputeOvsDpdk' %}
+              - type: ovs_bridge
+                name: bridge_name
+                dns_servers:
+                  get_param: DnsServers
+                members:
+                - type: ovs_bond
+                  name: bond1
+                  ovs_options:
+                    get_param: BondInterfaceOvsOptions
+                  members:
+                  - type: interface
+                    name: nic2
+                    primary: true
+                  - type: interface
+                    name: nic3
+{%- for network in networks if network.enabled|default(true) and network.name in role.networks %}
+                - type: vlan
+                  vlan_id:
+                    get_param: {{network.name}}NetworkVlanID
+                  addresses:
+                  - ip_netmask:
+                      get_param: {{network.name}}IpSubnet
+{%- if network.name in role.default_route_networks %}
+                  routes:
+                  - default: true
+                    next_hop:
+                      get_param: {{network.name}}InterfaceDefaultRoute
+{%- endif %}
+
+==================================
+Modified (changes are **marked**)
+==================================
+resources:
+  OsNetConfigImpl:
+    type: OS::Heat::SoftwareConfig
+    properties:
+      group: script
+      config:
+        str_replace:
+          template:
+            get_file: ../../scripts/run-os-net-config.sh
+          params:
+            $network_config:
+              network_config:
+              - type: interface
+                name: **eno1**
+                use_dhcp: false
+                addresses:
+                - ip_netmask:
+                    list_join:
+                    - /
+                    - - get_param: ControlPlaneIp
+                      - get_param: ControlPlaneSubnetCidr
+                routes:
+                - ip_netmask: 169.254.169.254/32
+                  next_hop:
+                    get_param: EC2MetadataIp
+{%- if role.default_route_networks is not defined or 'ControlPlane' in role.default_route_networks %}
+                - default: true
+                  next_hop:
+                    get_param: ControlPlaneDefaultRoute
+{%- endif %}
+{%- if role.name != 'ComputeOvsDpdk' %}
+              - type: **linux_bond**
+                name: bond1
+                dns_servers:
+                  get_param: DnsServers
+              **bonding_options: 'mode=active-backup'**
+                members:
+                - type: interface
+                  name: **eno2**
+                  primary: true
+                - type: interface
+                  name: **eno3**
+{%- for network in networks if network.enabled|default(true) and network.name in role.networks %}
+              - type: vlan
+              **device: bond1**
+                vlan_id:
+                  get_param: {{network.name}}NetworkVlanID
+                addresses:
+                - ip_netmask:
+                    get_param: {{network.name}}IpSubnet
+{%- if network.name in role.default_route_networks %}
+                routes:
+                - default: true
+                  next_hop:
+                    get_param: {{network.name}}InterfaceDefaultRoute
+{%- endif %}
+{%- endfor %}
+```
+From OSPD 9 onwards, a verification step was added where the overcloud nodes will ping the gateway to verify connectivity on the external network vlan. Without this verification step the deployment would fail. This is the case in deployments with linux bonding and network isolation.
+For this verification step, the ExternalInterfaceDefaultRoute IP configured in the template network-environment.yaml should be reachable from the overcloud controller node(s) on the External API VLAN. This gateway can reside on the Undercloud as well. The gateway needs to be tagged with the same VLAN ID as that of the External API network of the controller.
+
+**Note:** ExternalInterfaceDefaultRoute IP should be able to reach outside because overcloud controller uses this IP as default route to reach Red Hat Registry to pull the overcloud container images.
+
+
+
 ## Overcloud Deployment commands
 
 For OSP Director, tuskar deployment commands are recommended. But as part of Nuage integration effort, it was found that heat-templates provide more options and customization to overcloud deployment. The templates can be passed in "openstack overcloud deploy" command line options and can create or update an overcloud deployment.
 
 ### Non-HA
 
+For non-HA overcloud deployment, following command was used for deploying with Nuage:
+
+**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
+
 For Virtual deployment, need to add --libvirt-type parameter as:
 
 **openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
+
+### HA
+
+For HA overcloud deployment, following command was used for deploying with Nuage:
+
+**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
+
+For Virtual deployment, need to add --libvirt-type parameter as:
+
+**openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
+
+
+### Linux bonding HA with Nuage
+
+For linux bonding deployment with VLANs, following command was used for deploying with Nuage:
+
+**openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/network-environment.yaml -e /home/stack/templates/node-info.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/network-isolation.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/net-bond-with-vlans.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server time1.gslb.alcatel-lucent.com**
 
 where:   
 neutron-nuage-config.yaml is Controller specific parameter values   
 nova-nuage-config.yaml is Compute specific parameter values   
 docker-insecure-registry.yaml contains all local registry IPs and Ports for Insecure Registry parameter   
-node-info.yaml is Information specifies count and flavor for Controller and Compute nodes.   
+node-info.yaml is Information specifies count and flavor for Controller and Compute nodes.
+network-environment.yaml: Configures additional network environment variables   
+network-isolation.yaml: Enables creation of networks for isolated overcloud traffic   
+net-bond-with-vlans.yaml: Configures an IP address and a pair of bonded nics on each network   
 
 ## Sample Templates
+
+**network-environment.j2.yaml**
+
+```
+#This file is an example of an environment file for defining the isolated
+#networks and related parameters.
+resource_registry:
+  # Network Interface templates to use (these files must exist). You can
+  # override these by including one of the net-*.yaml environment files,
+  # such as net-bond-with-vlans.yaml, or modifying the list here.
+{%- for role in roles %}
+  # Port assignments for the {{role.name}}
+  OS::TripleO::{{role.name}}::Net::SoftwareConfig:
+    ../network/config/bond-with-vlans/{{role.deprecated_nic_config_name|default(role.name.lower() ~ ".yaml")}}
+{%- endfor %}
+
+parameter_defaults:
+  # This section is where deployment-specific configuration is done
+  # CIDR subnet mask length for provisioning network
+  ControlPlaneSubnetCidr: '24'
+  # Gateway router for the provisioning network (or Undercloud IP)
+  ControlPlaneDefaultRoute: 192.168.24.1
+  EC2MetadataIp: 192.168.24.1  # Generally the IP of the Undercloud
+  # Customize the IP subnets to match the local environment
+{%- for network in networks if network.enabled|default(true) %}
+{%- if network.ipv6|default(false) %}
+  {{network.name}}NetCidr: '{{network.ipv6_subnet}}'
+{%- else %}
+  {{network.name}}NetCidr: '{{network.ip_subnet}}'
+{%- endif %}
+{%- endfor %}
+  # Customize the VLAN IDs to match the local environment
+{%- for network in networks if network.enabled|default(true) %}
+{%- if network.vlan is defined %}
+  {{network.name}}NetworkVlanID: {{network.vlan}}
+{%- endif %}
+{%- endfor %}
+{%- for network in networks if network.enabled|default(true) %}
+{%- if network.name == 'External' %}
+  # Leave room if the external network is also used for floating IPs
+{%- endif %}
+{%- if network.ipv6|default(false) %}
+  {{network.name}}AllocationPools: {{network.ipv6_allocation_pools}}
+{%- else %}
+  {{network.name}}AllocationPools: {{network.allocation_pools}}
+{%- endif %}
+{%- endfor %}
+  # Gateway routers for routable networks
+{%- for network in networks if network.enabled|default(true) %}
+{%- if network.ipv6|default(false) and network.gateway_ipv6|default(false) %}
+  {{network.name}}InterfaceDefaultRoute: '{{network.gateway_ipv6}}'
+{%- elif network.gateway_ip|default(false) %}
+  {{network.name}}InterfaceDefaultRoute: '{{network.gateway_ip}}'
+{%- endif %}
+{%- endfor %}
+{#- FIXME: These global parameters should be defined in a YAML file, e.g. network_data.yaml. #}
+  # Define the DNS servers (maximum 2) for the overcloud nodes
+  DnsServers: ["135.1.1.111","135.227.146.166"]
+  # List of Neutron network types for tenant networks (will be used in order)
+  NeutronNetworkType: 'vxlan,vlan'
+  # The tunnel type for the tenant network (vxlan or gre). Set to '' to disable tunneling.
+  NeutronTunnelTypes: 'vxlan'
+  # Neutron VLAN ranges per network, for example 'datacentre:1:499,tenant:500:1000':
+  NeutronNetworkVLANRanges: 'datacentre:1:1000'
+  # Customize bonding options, e.g. "mode=4 lacp_rate=1 updelay=1000 miimon=100"
+  # for Linux bonds w/LACP, or "bond_mode=active-backup" for OVS active/backup.
+  BondInterfaceOvsOptions: "bond_mode=active-backup"
+```
 
 **neutron-nuage-config.yaml**
 
@@ -233,7 +478,7 @@ resource_registry:
 
 parameter_defaults:
   NeutronNuageNetPartitionName: 'Nuage_Partition_13'
-  NeutronNuageVSDIp: '192.0.2.118:8443'
+  NeutronNuageVSDIp: '192.168.24.118:8443'
   NeutronNuageVSDUsername: 'csproot'
   NeutronNuageVSDPassword: 'csproot'
   NeutronNuageVSDOrganization: 'csp'
@@ -273,7 +518,7 @@ resource_registry:
   OS::TripleO::Services::ComputeNeutronCorePlugin: OS::TripleO::Services::ComputeNeutronCorePluginNuage
 
 parameter_defaults:
-  NuageActiveController: '192.0.2.119'
+  NuageActiveController: '192.168.24.119'
   NuageStandbyController: '0.0.0.0'
   NovaPCIPassthrough: ""
   NovaOVSBridge: 'alubr0'
@@ -283,11 +528,30 @@ parameter_defaults:
   NuageNovaApiEndpoint: 'internalURL'
 ```
 
+**nova-nuage-config.yaml for KVM Setup**
+
+```
+# A Heat environment file which can be used to enable
+# Nuage backend on the compute, configured via puppet
+resource_registry:
+  OS::TripleO::Services::ComputeNeutronCorePlugin: OS::TripleO::Services::ComputeNeutronCorePluginNuage
+
+parameter_defaults:
+  NuageActiveController: '192.168.24.119'
+  NuageStandbyController: '0.0.0.0'
+  NovaPCIPassthrough: ""
+  NovaOVSBridge: 'alubr0'
+  NovaComputeLibvirtType: 'kvm'
+  NovaIPv6: False
+  NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
+  NuageNovaApiEndpoint: 'internalURL'
+```
+
 **docker-insecure-registry.yaml for 1 local registry**
 
 ```
 parameter_defaults:
-  DockerInsecureRegistryAddress: ['192.0.2.1:8787']
+  DockerInsecureRegistryAddress: ['192.168.24.1:8787']
 ```
 
 **node-info.yaml for Non-HA**
@@ -300,10 +564,20 @@ parameter_defaults:
   ComputeCount: 1
 ```
 
+**node-info.yaml for HA and Linux-bond HA**
+
+```
+# Compute and Controller count can be set here
+
+parameter_defaults:
+  ControllerCount: 3
+  ComputeCount: 1
+```
+
 
 ## Parameter details
 
-This section described the details of the parameters specified in the template files. Also, the configuration files where these parameters are set and used. See OpenStack Pike user guide install section for more details.
+This section described the details of the parameters specified in the template files. Also, the configuration files where these parameters are set and used. See OpenStack Queens user guide install section for more details.
 
 ### Parameters on the Neutron Controller
 
