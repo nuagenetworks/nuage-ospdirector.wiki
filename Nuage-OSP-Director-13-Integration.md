@@ -47,7 +47,7 @@ Some of the generic neutron.conf and nova.conf parameters need to be configured 
 
 ## Deploy undercloud
 
-The undercloud deployment should proceed as per the OSP Director [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13-beta/html/director_installation_and_usage/). Follow all these steps before the `openstack overcloud deploy` command.
+The undercloud deployment should proceed as per the OSP Director [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/director_installation_and_usage/). Follow all these steps before the `openstack overcloud deploy` command.
 
 Note: If planning on using remote-registry for overcloud container images, you have to NAT the brctl-plane cidr on the undercloud as shown below. 
 
@@ -82,7 +82,7 @@ Version: OSP-Director version (13)
 
 ## Building Docker Images
 
-On the undercloud, follow Red Hat [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13-beta/html/director_installation_and_usage/configuring-a-container-image-source) and configure overcloud to use a registry. Using the registry, generate /home/stack/templates/overcloud_images.yaml environment file, which contains container images location. Using this environment file, get the tag for all heat services, horizon and neutron-server container images are pointed to.
+On the undercloud, follow Red Hat [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/director_installation_and_usage/configuring-a-container-image-source) and configure overcloud to use a registry. Using the registry, generate /home/stack/templates/overcloud_images.yaml environment file, which contains container images location. Using this environment file, get the tag for all heat services, horizon and neutron-server container images are pointed to.
 
 ```
 DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13-beta/openstack-heat-api-cfn:<tag>
