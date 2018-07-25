@@ -85,25 +85,25 @@ Version: OSP-Director version (13)
 On the undercloud, follow Red Hat [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/director_installation_and_usage/configuring-a-container-image-source) and configure overcloud to use a registry. Using the registry, generate /home/stack/templates/overcloud_images.yaml environment file, which contains container images location. Using this environment file, get the tag for all heat services, horizon and neutron-server container images are pointed to.
 
 ```
-DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13-beta/openstack-heat-api-cfn:<tag>
+DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:<tag>
 example:
-DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13-beta/openstack-heat-api-cfn:13.0-24
+DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:13.0-24
 
-DockerHeatApiImage: registry.access.redhat.com/rhosp13-beta/openstack-heat-api:<tag>
+DockerHeatApiImage: registry.access.redhat.com/rhosp13/openstack-heat-api:<tag>
 example:
-DockerHeatApiImage: registry.access.redhat.com/rhosp13-beta/openstack-heat-api:13.0-24
+DockerHeatApiImage: registry.access.redhat.com/rhosp13/openstack-heat-api:13.0-24
 
-DockerHeatEngineImage: registry.access.redhat.com/rhosp13-beta/openstack-heat-engine:<tag>
+DockerHeatEngineImage: registry.access.redhat.com/rhosp13/openstack-heat-engine:<tag>
 example:
-DockerHeatEngineImage: registry.access.redhat.com/rhosp13-beta/openstack-heat-engine:13.0-23
+DockerHeatEngineImage: registry.access.redhat.com/rhosp13/openstack-heat-engine:13.0-23
 
-DockerHorizonImage: registry.access.redhat.com/rhosp13-beta/openstack-horizon:<tag>
+DockerHorizonImage: registry.access.redhat.com/rhosp13/openstack-horizon:<tag>
 example:
-DockerHorizonImage: registry.access.redhat.com/rhosp13-beta/openstack-horizon:13.0-23
+DockerHorizonImage: registry.access.redhat.com/rhosp13/openstack-horizon:13.0-23
 
-DockerNeutronConfigImage: registry.access.redhat.com/rhosp13-beta/openstack-neutron-server:<tag>
+DockerNeutronConfigImage: registry.access.redhat.com/rhosp13/openstack-neutron-server:<tag>
 example:
-DockerNeutronConfigImage: registry.access.redhat.com/rhosp13-beta/openstack-neutron-server:13.0-23
+DockerNeutronConfigImage: registry.access.redhat.com/rhosp13/openstack-neutron-server:13.0-23
 ```
 
 On Undercloud, create a directory named Nuage-OSPD-Dockerfiles on undercloud and copy all dockerfiles and nuage.repo file from this [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD13/nuage-ospd13-dockerfiles) to Nuage-OSPD-Dockerfiles.
@@ -113,7 +113,7 @@ For all dockerfiles in Nuage-OSPD-Dockerfiles, change the tag of the docker base
 ```
 FROM <docker-image-name>:<tag>
 example:
-FROM registry.access.redhat.com/rhosp13-beta/openstack-heat-api-cfn:13.0-24
+FROM registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:13.0-24
 ```
 
 Run the below commands to build the Nuage docker images
@@ -123,60 +123,60 @@ By default on undercloud, local registry will be listening on port 8787.
 Let us consider Undercloud IP as 192.168.24.1
 
 #For Nuage Heat Engine
-docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
 
 Example:
-docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13/openstack-heat-engine:<tag> -f nuage-heat-engine-dockerfile .
 
 #For Nuage Heat API and Heat API Cron because both these services point to the same docker image
-docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
 
 Example:
-docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13/openstack-heat-api:<tag> -f nuage-heat-api-dockerfile .
 
 #For Nuage Heat API-CFN
-docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
 
 Example:
-docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13/openstack-heat-api-cfn:<tag> -f nuage-heat-api-cfn-dockerfile .
 
 #For Nuage Horizon
-docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
 
 Example:
-docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13/openstack-horizon:<tag> -f nuage-horizon-dockerfile .
 
 #For Nuage Neutron
-docker build -t <undercloud-ip>:8787/rhosp13-beta/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
+docker build -t <undercloud-ip>:8787/rhosp13/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
 
 Example:
-docker build -t 192.168.24.1:8787/rhosp13-beta/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
+docker build -t 192.168.24.1:8787/rhosp13/openstack-neutron-server:<tag> -f nuage-neutron-server-dockerfile .
 ```
 
 
 6) During the deployment, configure the Overcloud to use the Nuage container images instead of the Red Hat registry images by pushing the build Nuage container images to local registry.
 
 ```
-docker push 192.168.24.1:8787/rhosp13-beta/openstack-heat-engine:<tag>
-docker push 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag>
-docker push 192.168.24.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
-docker push 192.168.24.1:8787/rhosp13-beta/openstack-horizon:<tag>
-docker push 192.168.24.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
+docker push 192.168.24.1:8787/rhosp13/openstack-heat-engine:<tag>
+docker push 192.168.24.1:8787/rhosp13/openstack-heat-api:<tag>
+docker push 192.168.24.1:8787/rhosp13/openstack-heat-api-cfn:<tag>
+docker push 192.168.24.1:8787/rhosp13/openstack-horizon:<tag>
+docker push 192.168.24.1:8787/rhosp13/openstack-neutron-server:<tag>
 ```
 
 7) Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, neutron and their config docker images to one in the local registry.
 
 ```
-DockerHeatApiCfnConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
-DockerHeatApiCfnImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api-cfn:<tag>
-DockerHeatApiConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag>
-DockerHeatApiImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag>
-DockerHeatConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-api:<tag>
-DockerHeatEngineImage: 192.168.24.1:8787/rhosp13-beta/openstack-heat-engine:<tag>
-DockerHorizonConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-horizon:<tag>
-DockerHorizonImage: 192.168.24.1:8787/rhosp13-beta/openstack-horizon:<tag>
-DockerNeutronApiImage: 192.168.24.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
-DockerNeutronConfigImage: 192.168.24.1:8787/rhosp13-beta/openstack-neutron-server:<tag>
+DockerHeatApiCfnConfigImage: 192.168.24.1:8787/rhosp13/openstack-heat-api-cfn:<tag>
+DockerHeatApiCfnImage: 192.168.24.1:8787/rhosp13/openstack-heat-api-cfn:<tag>
+DockerHeatApiConfigImage: 192.168.24.1:8787/rhosp13/openstack-heat-api:<tag>
+DockerHeatApiImage: 192.168.24.1:8787/rhosp13/openstack-heat-api:<tag>
+DockerHeatConfigImage: 192.168.24.1:8787/rhosp13/openstack-heat-api:<tag>
+DockerHeatEngineImage: 192.168.24.1:8787/rhosp13/openstack-heat-engine:<tag>
+DockerHorizonConfigImage: 192.168.24.1:8787/rhosp13/openstack-horizon:<tag>
+DockerHorizonImage: 192.168.24.1:8787/rhosp13/openstack-horizon:<tag>
+DockerNeutronApiImage: 192.168.24.1:8787/rhosp13/openstack-neutron-server:<tag>
+DockerNeutronConfigImage: 192.168.24.1:8787/rhosp13/openstack-neutron-server:<tag>
 ```
 
 
@@ -490,7 +490,7 @@ parameter_defaults:
   NeutronPluginMl2PuppetTags: 'neutron_plugin_ml2,neutron_plugin_nuage'
   NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3'
   NeutronDBSyncExtraParams: '--config-file /etc/neutron/neutron.conf --config-file /etc/neutron/plugins/ml2/ml2_conf.ini --config-file /etc/neutron/plugins/nuage/plugin.ini'
-  NeutronTypeDrivers: 'vlan,vxlan,flat'
+  NeutronTypeDrivers: 'vxlan'
   NeutronNetworkType: 'vxlan'
   NeutronMechanismDrivers: 'nuage'
   NeutronPluginExtensions: 'nuage_subnet,nuage_port,port_security'
