@@ -32,6 +32,7 @@ Since the typical deployment scenario of OSP Director assumes that all the packa
 * selinux-policy-nuage
 * nuage-puppet-modules-5.0 ([link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/nuage-puppet-modules-5.0.x86_64.rpm)) 
 * nuage-openvswitch (Nuage VRS)  
+* nuage-bgp   
 
 Also, we need to un-install OVS and Install VRS
 
