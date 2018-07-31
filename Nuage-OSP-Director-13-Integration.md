@@ -125,6 +125,12 @@ example:
 LABEL name="192.168.24.1:8787/rhosp13/openstack-nuage-neutron-server"
 ```
 
+Point the baseurl in nuage.repo to the url of Nuage repo which hosts all the required Nuage packages.
+
+```
+baseurl = <baseurl>
+```
+
 Run the below commands to build the Nuage docker images
 
 ```
