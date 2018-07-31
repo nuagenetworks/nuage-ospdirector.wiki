@@ -43,6 +43,15 @@ Also, we need to un-install OVS and Install VRS
 
 Some of the generic neutron.conf and nova.conf parameters need to be configured in the heat templates. Also, the metadata agent needs to be configured. The values of these parameters are dependent on the configuration of Nuage VSP. The "Sample Templates" section contains some 'probable' values for these parameters in files neutron-nuage-config.yaml and nova-nuage-config.yaml.
 
+## Changes to Docker Images
+
+Since Nuage docker images are not present in Red Hat registry, required dockerfiles and instructions are provided to build Nuage docker images. RPMs that are required for building Nuage docker images are 
+
+* nuage-openstack-neutron
+* nuage-openstack-neutronclient
+* nuage-openstack-horizon
+* nuage-openstack-heat
+
 
 # Deployment steps
 
