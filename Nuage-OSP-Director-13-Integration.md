@@ -33,6 +33,7 @@ Since the typical deployment scenario of OSP Director assumes that all the packa
 * nuage-puppet-modules-5.0 ([link](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/nuage-puppet-modules-5.0.x86_64.rpm)) 
 * nuage-openvswitch (Nuage VRS)  
 * nuage-bgp   
+* nuage-openstack-neutronclient
 
 Also, we need to un-install OVS and Install VRS
 
@@ -73,7 +74,7 @@ The upstream changes that are not in OSP Director 13 yet, need to be applied to 
 
 ## Modify overcloud-full.qcow2 to include Nuage components
 
-The installation of packages and un-installation of OVS can be done via this [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/stopgap-script/nuage_overcloud_full_patch_w_ml2.py).
+The installation of packages and un-installation of OVS can be done via this [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/stopgap-script/nuage_overcloud_full_patch.py).
 
 The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. 
 
