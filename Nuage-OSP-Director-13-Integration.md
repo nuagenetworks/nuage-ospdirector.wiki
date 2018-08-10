@@ -6,7 +6,7 @@ This document outlines the architecture of the integration project of using Nuag
 
 This document will focus on providing the information required to add and configure Nuage.
 
-The OSP Director is an image based installer. It uses a single image (named overcloud-full.qcow2) that is deployed on the Controller and Compute machines belonging to the overcloud OpenStack cluster. This image contains all the packages that are needed during the deployment. The deployment will pull required container images and creates the configuration files and databases required by the different services and starts the containers in the correct order. Typically, there is no new software installation during the deployment phase.
+The OSP Director is an image based installer. It uses a single image (named overcloud-full.qcow2) that is deployed on the Controller and Compute machines belonging to the overcloud OpenStack cluster. The deployment will also pull the required container images, create configuration files and database entries for OpenStack services. Typically, there is no new software installation during the deployment phase.
 
 The OSP Director architecture allows partners to create new templates to expose parameters specific to their modules and then the templates can be passed to the `openstack overcloud deploy` command during the deployment. Additionally, changes to the puppet [manifests](http://git.openstack.org/cgit/openstack/tripleo-heat-templates/tree/puppet) are required to handle the new values in the Hiera database and act on them to deploy the partner software. ML2 options will be added to the existing Nuage templates.
 
@@ -15,7 +15,7 @@ The OSP Director also allows partners to build their own custom container images
 
 # Integration of Nuage VSP with OSP Director
 
-For OSP Director 13, few changes are required, both for the overcloud-full.qcow2 image and the undercloud codebase as well. These changes are mentioned below and have been separated out in terms of being patched by the script or to be done manually based on the diff provided.
+For OSP Director 13 multiple changes are required, for undercloud codebase, overcloud-full.qcow2 image and the container images. These changes are mentioned below and have been separated out in terms of being patched by script, dockerfiles or to be done manually based on the diff provided.
 
 ## Undercloud codebase changes
 
@@ -40,9 +40,6 @@ Also, we need to un-install OVS and Install VRS
 * Un-install OVS
 * Install VRS (nuage-openvswitch)
 
-## Changes to openstack-tripleo-heat-templates
-
-Some of the generic neutron.conf and nova.conf parameters need to be configured in the heat templates. Also, the metadata agent needs to be configured. The values of these parameters are dependent on the configuration of Nuage VSP. The "Sample Templates" section contains some 'probable' values for these parameters in files neutron-nuage-config.yaml and nova-nuage-config.yaml.
 
 ## Changes to Docker Images
 
@@ -52,6 +49,11 @@ Since Nuage docker images are not present in Red Hat registry, required dockerfi
 * nuage-openstack-neutronclient
 * nuage-openstack-horizon
 * nuage-openstack-heat
+
+
+## Changes to openstack-tripleo-heat-templates
+
+Some of the generic neutron.conf and nova.conf parameters need to be configured in the heat templates. Also, the metadata agent needs to be configured. The values of these parameters are dependent on the configuration of Nuage VSP. The "Sample Templates" section contains some 'probable' values for these parameters in files neutron-nuage-config.yaml and nova-nuage-config.yaml.
 
 
 # Deployment steps
