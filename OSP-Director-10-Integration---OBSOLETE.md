@@ -2,6 +2,8 @@
 
 This document outlines the architecture of the integration project to add Nuage VSP to OSP Director. 
 
+This is *OBSOLETE* - see [[Nuage OSP Director 10 integration with ML2|Nuage-OSP-Director-10-integration-with-ML2]] instead.
+
 # OSP Director Architecture
  
 OSP Director is a tool set for installing and managing an OpenStack environment. OSP Director is primarily based on the TripleO project and uses an OpenStack deployment (known as undercloud) to deploy the OpenStack cluster (known as the overcloud). The OSP Director is an image based installer. It uses a single image (named overcloud-full.qcow2) that is deployed on the Controller and Compute machines belonging to the overcloud OpenStack cluster. This image contains all the packages that are needed during the deployment. The deployment only creates the configuration files and databases required by the different services and starts the services in the correct order.  Typically, there is no new software installation during the deployment phase.
