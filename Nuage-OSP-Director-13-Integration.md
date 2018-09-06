@@ -244,7 +244,7 @@ To enable it, the following steps need to be executed:
 openstack overcloud roles generate Controller Compute ComputeSriov -o roles_sriov.yaml
 ```
 
-4. Discover the tag for neutron-sriov-agent iamge using below command
+4. Discover the tag for neutron-sriov-agent image using below command
 
 ```
 openstack overcloud container image tag discover --image registry.access.redhat.com/rhosp13/openstack-neutron-sriov-agent:latest --tag-from-label {version}-{release}
