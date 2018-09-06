@@ -709,6 +709,11 @@ parameter_defaults:
   ComputeSriovCount: 1
 ```
 
+where:   
+OvercloudComputeSriovFlavor is the flavor to use for Compute Sriov nodes
+ComputeSriovCount is number of Compute Sriov nodes
+
+
 ## Parameter details
 
 This section described the details of the parameters specified in the template files. Also, the configuration files where these parameters are set and used. See OpenStack Queens user guide install section for more details.
