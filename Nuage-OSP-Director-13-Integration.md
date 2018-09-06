@@ -258,7 +258,21 @@ openstack overcloud container image tag discover --image registry.access.redhat.
 
 6. Tag the overcloud nodes by following Red Hat [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/director_installation_and_usage/chap-configuring_basic_overcloud_requirements_with_the_cli_tools#sect-Tagging_Nodes_into_Profiles), so deployment will pick the right nodes for controller and compute.
 
-7. For "Deploy Overcloud", few additional parameters and template files are required.
+7. Create a flavor and profile for computesriov
+
+```
+openstack flavor create --id auto --ram 4096 --disk 40 --vcpus 1 computesriov
+
+openstack flavor set --property "cpu_arch"="x86_64" --property "capabilities:boot_option"="local" --property "capabilities:profile"="computesriov" computesriov
+```
+
+8. Assign sriov nodes with computesriov profile
+
+```
+openstack baremetal node set --property capabilities='profile:computesriov,boot_option:local' <node-uuid>
+```
+
+9. For "Deploy Overcloud", few additional parameters and template files are required.
 
 * The heat template neutron-nuage-config.yaml needs to include the following additional/modified parameter values:
 
@@ -687,11 +701,12 @@ parameter_defaults:
 
 ```
 parameter_defaults:
-OvercloudControllerFlavor: control
-OvercloudComputeFlavor: compute
-ControllerCount: 1 
-ComputeCount: 1
-ComputeSriovCount: 1
+  OvercloudControllerFlavor: control
+  OvercloudComputeFlavor: compute
+  OvercloudComputeSriovFlavor: computesriov
+  ControllerCount: 1 
+  ComputeCount: 1
+  ComputeSriovCount: 1
 ```
 
 ## Parameter details
