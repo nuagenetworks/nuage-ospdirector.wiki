@@ -228,6 +228,59 @@ python configure_vsd_cms_id.py --server 0.0.0.0:0 --serverauth username:password
 
 ## Optional Features
 
+### ML2 and SRIOV
+
+This feature allows an OpenStack installation to support Single Root I/O Virtualization (SR-IOV)-attached VMs (https://wiki.openstack.org/wiki/SR-IOV-Passthrough-For-Networking) with VSP-managed VMs on the same KVM hypervisor cluster. It provides a Nuage ML2 mechanism driver that coexists with the sriovnicswitch mechanism driver.
+
+Neutron ports attached through SR-IOV are configured by the sriovnicswitch mechanism driver. Neutron ports attached to Nuage VSD-managed networks are configured by the Nuage ML2 mechanism driver.
+
+To enable it, the following steps need to be executed:
+
+1. For "Updating Undercloud codebase" changes, nothing additional is required
+2. For "Modification of overcloud-full image", the script will take care of updating the image. Nothing additional is required
+3. Create a new roles_sriov.yaml file to deploy SR-IOV compute nodes. The command used to create this file is given below
+
+```
+openstack overcloud roles generate Controller Compute ComputeSriov -o roles_sriov.yaml
+```
+
+4. Discover the tag for neutron-sriov-agent iamge using below command
+
+```
+openstack overcloud container image tag discover --image registry.access.redhat.com/rhosp13/openstack-neutron-sriov-agent:latest --tag-from-label {version}-{release}
+```
+
+5. Add SR-IOV image name to overcloud_images.yaml, replace <tag> with the one got from previous step
+
+```
+  DockerNeutronSriovImage: registry.access.redhat.com/rhosp13/openstack-neutron-sriov-agent:<tag>
+```
+
+6. Tag the overcloud nodes by following Red Hat [documentation](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/director_installation_and_usage/chap-configuring_basic_overcloud_requirements_with_the_cli_tools#sect-Tagging_Nodes_into_Profiles), so deployment will pick the right nodes for controller and compute.
+
+7. For "Deploy Overcloud", few additional parameters and template files are required.
+
+* The heat template neutron-nuage-config.yaml needs to include the following additional/modified parameter values:
+
+```
+  NeutronServicePlugins: 'NuagePortAttributes,NuageAPI,NuageL3,trunk,NuageNetTopology'
+  NeutronTypeDrivers: "vlan,vxlan,flat"
+  NeutronMechanismDrivers: ['nuage','nuage_sriov','sriovnicswitch']
+  NeutronFlatNetworks: '*'
+  NeutronTunnelIdRanges: "1:1000"
+  NeutronNetworkVLANRanges: "physnet1:2:100,physnet2:2:100"
+  NeutronVniRanges: "1001:2000"
+```
+
+* The heat template nova-nuage-config.yaml needs to include the following additional parameter value:
+
+```
+NovaPCIPassthrough: "[{\"devname\":\"eno2\",\"physical_network\":\"physnet1\"},{\"devname\":\"eno3\",\"physical_network\":\"physnet2\"}]"
+```
+
+* Lastly, the overcloud deployment command needs to include "neutron-sriov.yaml" file. A sample is provided in the "Sample Templates" section.
+
+
 ### Linux bonding with VLANs
 
 Edit network-environment.j2.yaml file in /usr/share/openstack-tripleo-heat-templates/environments/. The sample is provided in the "Sample Templates" section
@@ -405,12 +458,17 @@ For Virtual deployment, need to add --libvirt-type parameter as:
 
 **openstack overcloud deploy --templates --libvirt-type qemu -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
 
-
 ### Linux bonding HA with Nuage
 
 For linux bonding deployment with VLANs, following command was used for deploying with Nuage:
 
 **openstack overcloud deploy --templates -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/network-environment.yaml -e /home/stack/templates/node-info.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/network-isolation.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/net-bond-with-vlans.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
+
+### Including SR-IOV
+
+For including SRIOV in the overcloud deployment, following command can be used to include neutron-sriov environment file:
+
+**openstack overcloud deploy --templates -r /home/stack/roles_sriov.yaml -e /home/stack/templates/overcloud_images.yaml -e /home/stack/templates/docker-insecure-registry.yaml -e /home/stack/templates/node-info.yaml -e /home/stack/templates/neutron-sriov.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/neutron-nuage-config.yaml -e /usr/share/openstack-tripleo-heat-templates/environments/nova-nuage-config.yaml --ntp-server _ntp-server_**
 
 where:   
 neutron-nuage-config.yaml is Controller specific parameter values   
@@ -420,6 +478,9 @@ node-info.yaml is Information specifies count and flavor for Controller and Comp
 network-environment.yaml: Configures additional network environment variables   
 network-isolation.yaml: Enables creation of networks for isolated overcloud traffic   
 net-bond-with-vlans.yaml: Configures an IP address and a pair of bonded nics on each network   
+roles_sriov.yaml: Enables services required for Compute Sriov role   
+neutron-sriov.yaml: Neutron SRIOV specific parameter values   
+
 
 ## Sample Templates
 
@@ -576,7 +637,26 @@ parameter_defaults:
   NuageNovaApiEndpoint: 'internalURL'
 ```
 
-**docker-insecure-registry.yaml for 1 local registry**
+**neutron-sriov.yaml**
+
+```
+## A Heat environment that can be used to deploy SR-IOV
+resource_registry:
+  OS::TripleO::Services::NeutronSriovAgent: /usr/share/openstack-tripleo-heat-templates/docker/services/neutron-sriov-agent.yaml
+  OS::TripleO::Services::NeutronSriovHostConfig: /usr/share/openstack-tripleo-heat-templates/puppet/services/neutron-sriov-host-config.yaml
+
+parameter_defaults:
+  # Add PciPassthroughFilter to the scheduler default filters
+  NovaSchedulerDefaultFilters: ['RetryFilter','AvailabilityZoneFilter','RamFilter','ComputeFilter','ComputeCapabilitiesFilter','ImagePropertiesFilter','ServerGroupAntiAffinityFilter','ServerGroupAffinityFilter','PciPassthroughFilter']
+  NovaSchedulerAvailableFilters: ['nova.scheduler.filters.all_filters']
+
+  NeutronPhysicalDevMappings: "physnet1:eno2,physnet2:eno3"
+
+  # Number of VFs that needs to be configured for a physical interface
+  NeutronSriovNumVFs: "eno2:5,eno3:7"
+```
+
+**docker-insecure-registry.yaml for local registry**
 
 ```
 parameter_defaults:
@@ -603,6 +683,16 @@ parameter_defaults:
   ComputeCount: 1
 ```
 
+**node-info.yaml for SR-IOV**
+
+```
+parameter_defaults:
+OvercloudControllerFlavor: control
+OvercloudComputeFlavor: compute
+ControllerCount: 1 
+ComputeCount: 1
+ComputeSriovCount: 1
+```
 
 ## Parameter details
 
