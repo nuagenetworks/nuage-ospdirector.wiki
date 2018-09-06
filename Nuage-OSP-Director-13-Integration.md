@@ -703,15 +703,13 @@ parameter_defaults:
 parameter_defaults:
   OvercloudControllerFlavor: control
   OvercloudComputeFlavor: compute
+  # OvercloudComputeSriovFlavor is the flavor to use for Compute Sriov nodes
   OvercloudComputeSriovFlavor: computesriov
   ControllerCount: 1 
   ComputeCount: 1
+  # ComputeSriovCount is number of Compute Sriov nodes
   ComputeSriovCount: 1
 ```
-
-where:   
-OvercloudComputeSriovFlavor is the flavor to use for Compute Sriov nodes
-ComputeSriovCount is number of Compute Sriov nodes
 
 
 ## Parameter details
