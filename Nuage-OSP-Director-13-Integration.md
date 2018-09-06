@@ -627,7 +627,7 @@ parameter_defaults:
   NovaPCIPassthrough: ""
   NovaOVSBridge: 'alubr0'
   NovaComputeLibvirtType: 'qemu'
-  NovaIPv6: False
+  NovaIPv6: True
   NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   NuageNovaApiEndpoint: 'internalURL'
 ```
@@ -646,7 +646,7 @@ parameter_defaults:
   NovaPCIPassthrough: ""
   NovaOVSBridge: 'alubr0'
   NovaComputeLibvirtType: 'kvm'
-  NovaIPv6: False
+  NovaIPv6: True
   NuageMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   NuageNovaApiEndpoint: 'internalURL'
 ```
