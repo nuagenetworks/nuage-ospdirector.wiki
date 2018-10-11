@@ -17,6 +17,8 @@ The OSP Director also allows partners to build their own custom container images
 
 For OSP Director 13 multiple changes are required, for undercloud codebase, overcloud-full.qcow2 image and the container images. These changes are mentioned below and have been separated out in terms of being patched by script, dockerfiles or to be done manually based on the diff provided.
 
+In the near future, this will be simplified, with container images including Nuage components delivered directly from the Red Hat container registry.
+
 ## Undercloud codebase changes
 
 Heat and Neutron requires some code to be present in tripleo-heat-templates. These changes are not present in OSP-Director 13 yet. These changes are not present in OSP-Director 13 yet. The patch file will add the missing code to the tripleo-heat-templates.
