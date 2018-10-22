@@ -538,8 +538,7 @@ parameter_defaults:
   NovaOVSBridge: 'alubr0'
   NeutronMetadataProxySharedSecret: 'NuageNetworksSharedSecret'
   InstanceNameTemplate: 'inst-%08x'
-  ControllerExtraConfig:
-    neutron::api_extensions_path: '/usr/lib/python2.7/site-packages/neutron/plugins/nuage/'
+
 ```
 
 ### nova-nuage-config.yaml for Virtual Setup
