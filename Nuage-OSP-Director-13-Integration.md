@@ -86,7 +86,7 @@ Since the file required for configuring vlan_transparent is not in the OSP-Direc
 The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. 
 
 The script syntax is:    
-`python nuage_overcloud_full_patch.py --RhelUserName='<value>' --RhelPassword='<value>' --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --ImageName='<value>'  --Version=13`
+`python nuage_overcloud_full_patch.py --RhelUserName='<value>' --RhelPassword='<value>' --RhelPool=<pool-id> --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --ImageName='<value>'  --Version=13`
 
 This script takes in following input parameters:   
 RhelUserName: User name for the RHEL subscription   
