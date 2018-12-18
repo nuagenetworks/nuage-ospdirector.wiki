@@ -68,7 +68,7 @@ Note: If planning on using remote-registry for overcloud container images, you h
 
 If undercloud-ip is 192.168.24.1 then you can directly run the below command to add the iptable rule to NAT that overcloud IP's
 
-`iptables -A POSTROUTING -t nat -s 192.168.24.1/24 -j MASQUERADE`   
+`sudo iptables -A POSTROUTING -t nat -s 192.168.24.1/24 -j MASQUERADE`   
 
 
 ## Updating Undercloud codebase
@@ -91,7 +91,7 @@ The script syntax is:
 This script takes in following input parameters:   
 RhelUserName: User name for the RHEL subscription   
 RhelPassword: Password for the RHEL subscription   
-RhelPool: RHEL Pool to subscribe to for base packages   
+RhelPool: RHEL Pool to subscribe to for base packages  and instructions to get this can be found [here](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/director_installation_and_usage/installing-the-undercloud#registering-and-updating-your-undercloud) in the 2nd point.
 RepoName: Name for the local repo hosting the Nuage RPMs   
 RepoBaseUrl: Base URL for the repo hosting the Nuage RPMs    
 ImageName: Name of the qcow2 image (overcloud-full.qcow2 for example)   
