@@ -131,7 +131,7 @@ For all dockerfiles in Nuage-OSPD-Dockerfiles, change the tag of the docker base
 ```
 FROM <docker-image-name>:<tag>
 example:
-FROM registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:13.0-24
+FROM registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:13.0-60.1543534138
 ```
 
 Also for all dockerfiles, provide the <undercloud-ip> that is being used on your setup
