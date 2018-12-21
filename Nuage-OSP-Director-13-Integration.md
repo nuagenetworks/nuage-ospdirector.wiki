@@ -83,19 +83,7 @@ The installation of packages and un-installation of OVS can be done via this [sc
 Since the file required for configuring vlan_transparent is not in the OSP-Director codebase the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/stopgap-script/nuage_overcloud_full_patch.py). Copy the directory containing the 13_files and the script at [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD13/image-patching/stopgap-script).
 
 
-The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. Please look online on how to create repo. The machine also needs libguestfs-tools installed. 
-
-The script syntax is:    
-`python nuage_overcloud_full_patch.py --RhelUserName='<value>' --RhelPassword='<value>' --RhelPool=<pool-id> --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --ImageName='<value>'  --Version=13`
-
-This script takes in following input parameters:   
-RhelUserName: User name for the RHEL subscription   
-RhelPassword: Password for the RHEL subscription   
-RhelPool: RHEL Pool to subscribe to for base packages  and instructions to get this can be found [here](https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/director_installation_and_usage/installing-the-undercloud#registering-and-updating-your-undercloud) in the 2nd point   
-RepoName: Name for the local repo hosting the Nuage RPMs   
-RepoBaseUrl: Base URL for the repo hosting the Nuage RPMs    
-ImageName: Name of the qcow2 image (overcloud-full.qcow2 for example)   
-Version: OSP-Director version (13)    
+The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. Please look online on how to create repo. The steps for modifying overcloud-full.qcow2 are provided in the README [here](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/stopgap-script/README.md)
 
 
 ## Building Docker Images
