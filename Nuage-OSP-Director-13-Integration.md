@@ -83,7 +83,7 @@ The installation of packages and un-installation of OVS can be done via this [sc
 Since the file required for configuring vlan_transparent is not in the OSP-Director codebase the changes can be added to the image using the same [script](https://github.com/nuagenetworks/nuage-ospdirector/blob/OSPD13/image-patching/stopgap-script/nuage_overcloud_full_patch.py). Copy the directory containing the 13_files and the script at [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD13/image-patching/stopgap-script).
 
 
-The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. The machine also needs libguestfs-tools installed. 
+The customer will receive all the RPMs and the script to patch the overcloud-full image with the RPMs. The user needs to create a local repo that is accessible from the machine that the script will run on and add all the RPMs to that repo. Please look online on how to create repo. The machine also needs libguestfs-tools installed. 
 
 The script syntax is:    
 `python nuage_overcloud_full_patch.py --RhelUserName='<value>' --RhelPassword='<value>' --RhelPool=<pool-id> --RepoName=Nuage --RepoBaseUrl=http://IP/reponame --ImageName='<value>'  --Version=13`
