@@ -105,23 +105,23 @@ On the undercloud, follow Red Hat [documentation](https://access.redhat.com/docu
 ```
 DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:<tag>
 example:
-DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:13.0-24
+DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:13.0-60.1543534138
 
 DockerHeatApiImage: registry.access.redhat.com/rhosp13/openstack-heat-api:<tag>
 example:
-DockerHeatApiImage: registry.access.redhat.com/rhosp13/openstack-heat-api:13.0-24
+DockerHeatApiImage: registry.access.redhat.com/rhosp13/openstack-heat-api:13.0-61.1543534111
 
 DockerHeatEngineImage: registry.access.redhat.com/rhosp13/openstack-heat-engine:<tag>
 example:
-DockerHeatEngineImage: registry.access.redhat.com/rhosp13/openstack-heat-engine:13.0-23
+DockerHeatEngineImage: registry.access.redhat.com/rhosp13/openstack-heat-engine:13.0-59.1543534131
 
 DockerHorizonImage: registry.access.redhat.com/rhosp13/openstack-horizon:<tag>
 example:
-DockerHorizonImage: registry.access.redhat.com/rhosp13/openstack-horizon:13.0-23
+DockerHorizonImage: registry.access.redhat.com/rhosp13/openstack-horizon:13.0-60.1543534103
 
 DockerNeutronConfigImage: registry.access.redhat.com/rhosp13/openstack-neutron-server:<tag>
 example:
-DockerNeutronConfigImage: registry.access.redhat.com/rhosp13/openstack-neutron-server:13.0-23
+DockerNeutronConfigImage: registry.access.redhat.com/rhosp13/openstack-neutron-server:13.0-64.1543534105
 ```
 
 On Undercloud, create a directory named Nuage-OSPD-Dockerfiles on undercloud and copy all dockerfiles and nuage.repo file from this [link](https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD13/nuage-ospd13-dockerfiles) to Nuage-OSPD-Dockerfiles.
