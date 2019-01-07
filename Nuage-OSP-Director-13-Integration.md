@@ -184,7 +184,7 @@ docker push 192.168.24.1:8787/rhosp13/openstack-nuage-horizon:<tag>
 docker push 192.168.24.1:8787/rhosp13/openstack-nuage-neutron-server:<tag>
 ```
 
-7) Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, neutron and their config docker images to one in the local registry.
+7) Change the file /home/stack/templates/overcloud_images.yaml to point the heat, horizon, neutron and their config docker images to their respective nuage-docker images that were built in the above step.
 
 ```
 DockerHeatApiCfnConfigImage: 192.168.24.1:8787/rhosp13/openstack-nuage-heat-api-cfn:<tag>
