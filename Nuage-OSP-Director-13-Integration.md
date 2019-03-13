@@ -1,3 +1,6 @@
+"## Note: This document is deprecated and will be removed starting from 5.4.2/6.0 release. Please start using 
+Documentation folder under https://github.com/nuagenetworks/nuage-ospdirector/tree/OSPD13"
+
 # Introduction
 
 This document outlines the architecture of the integration project of using Nuage with OSP Director 13
