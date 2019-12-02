@@ -60,4 +60,4 @@ parameter_defaults:
   DockerSwiftConfigImage: registry.access.redhat.com/rhosp13/openstack-swift-proxy-server:13.0-76
   DockerSwiftContainerImage: registry.access.redhat.com/rhosp13/openstack-swift-container:13.0-77
   DockerSwiftObjectImage: registry.access.redhat.com/rhosp13/openstack-swift-object:13.0-74
-  DockerSwiftProxyImage: registry.access.redhat.com/rhosp13/openstack-swift-proxy-server:13.0-76```
+  DockerSwiftProxyImage: registry.access.redhat.com/rhosp13/openstack-swift-proxy-server:13.0-76
