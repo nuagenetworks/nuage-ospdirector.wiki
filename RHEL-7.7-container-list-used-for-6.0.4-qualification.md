@@ -1,3 +1,4 @@
+```
 parameter_defaults:
 
   DockerAodhApiImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-98
@@ -142,4 +143,4 @@ parameter_defaults:
 
   DockerSwiftProxyImage: registry.access.redhat.com/rhosp13/openstack-swift-proxy-server:13.0-98
 
-  DockerNeutronSriovImage: registry.access.redhat.com/rhosp13/openstack-neutron-sriov-agent:13.0-103
+  DockerNeutronSriovImage: registry.access.redhat.com/rhosp13/openstack-neutron-sriov-agent:13.0-103```
