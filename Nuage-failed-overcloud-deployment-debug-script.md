@@ -1,3 +1,6 @@
+1. As a stack user, copy below script to undercloud director into a filename nuage-overcloud-debug.sh
+
+```
 #!/bin/bash
 
 stackrc=/home/stack/stackrc
@@ -91,3 +94,18 @@ else
     cp /home/stack/.instack/install-undercloud.log /tmp/undercloud_failed/
     exit 0
 fi
+```
+
+2. Make the file executable by running below command
+
+```
+$ chmod +x nuage-overcloud-debug.sh
+```
+
+3. Run this script as shown below
+
+```
+$ ./nuage-overcloud-debug.sh
+```
+
+4. Once the script completes, all the logs can be found under `/tmp/overcloud_failed_logs/`
