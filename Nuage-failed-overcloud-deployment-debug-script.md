@@ -17,7 +17,7 @@ if test -f "$stackrc"; then
         mkdir -p /tmp/overcloud_debug_scripts/
 
         echo "Logging stack failures"
-        openstack stack failures list overcloud --long > /tmp/overcloud_failed_logs/failures_list
+        openstack stack failures list $(openstack stack list -f value -c 'Stack Name') --long > /tmp/overcloud_failed_logs/failures_list
         openstack server list > /tmp/overcloud_failed_logs/os_server_list
 
         echo "Checking if all nodes are in ACTIVE state or not"
@@ -71,13 +71,13 @@ EOF
             for NODE in $(openstack server list -f value -c Networks --name computeavrs | cut -d= -f2); do echo "=== $NODE ===" ; scp /tmp/overcloud_debug_scripts/collect_compute_avrs_logs.sh heat-admin@$NODE:~/; done
 
             echo "Collecting logs from all nodes"
-            for NODE in $(openstack server list -f value -c Networks | cut -d= -f2); do echo "=== $NODE ===" ; ssh heat-admin@$NODE ./collect_all_nodes.sh; done > /tmp/overcloud_failed_logs/collect_all.logs
+            for NODE in $(openstack server list -f value -c Networks | cut -d= -f2); do echo "=== $NODE ===" ; ssh -o StrictHostKeyChecking=no -q heat-admin@$NODE ./collect_all_nodes.sh; done > /tmp/overcloud_failed_logs/collect_all.logs
 
             echo "Collecting logs from all compute nodes"
-            for NODE in $(openstack server list -f value -c Networks --name compute | cut -d= -f2); do echo "=== $NODE ===" ; ssh heat-admin@$NODE ./collect_compute_logs.sh; done > /tmp/overcloud_failed_logs/collect_compute.log
+            for NODE in $(openstack server list -f value -c Networks --name compute | cut -d= -f2); do echo "=== $NODE ===" ; ssh -o StrictHostKeyChecking=no -q heat-admin@$NODE ./collect_compute_logs.sh; done > /tmp/overcloud_failed_logs/collect_compute.log
 
             echo "Collecting logs from all computeavrs nodes"
-            for NODE in $(openstack server list -f value -c Networks --name computeavrs | cut -d= -f2); do echo "=== $NODE ===" ;  ssh heat-admin@$NODE ./collect_compute_avrs_logs.sh; done > /tmp/overcloud_failed_logs/collect_compute_avrs.log
+            for NODE in $(openstack server list -f value -c Networks --name computeavrs | cut -d= -f2); do echo "=== $NODE ===" ;  ssh -o StrictHostKeyChecking=no -q heat-admin@$NODE ./collect_compute_avrs_logs.sh; done > /tmp/overcloud_failed_logs/collect_compute_avrs.log
 
         else
             echo "There were error while bringing up overcloud nodes"
