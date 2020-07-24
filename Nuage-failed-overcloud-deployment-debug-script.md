@@ -66,9 +66,9 @@ EOF
             chmod +x /tmp/overcloud_debug_scripts/*.sh
 
             echo "Copying scripts to respective nodes"
-            for NODE in $(openstack server list -f value -c Networks | cut -d= -f2); do echo "=== $NODE ===" ; scp /tmp/overcloud_debug_scripts/collect_all_nodes.sh heat-admin@$NODE:~/; done
-            for NODE in $(openstack server list -f value -c Networks --name compute | cut -d= -f2); do echo "=== $NODE ===" ; scp /tmp/overcloud_debug_scripts/collect_compute_logs.sh heat-admin@$NODE:~/; done
-            for NODE in $(openstack server list -f value -c Networks --name computeavrs | cut -d= -f2); do echo "=== $NODE ===" ; scp /tmp/overcloud_debug_scripts/collect_compute_avrs_logs.sh heat-admin@$NODE:~/; done
+            for NODE in $(openstack server list -f value -c Networks | cut -d= -f2); do echo "=== $NODE ===" ; scp -o StrictHostKeyChecking=no -q /tmp/overcloud_debug_scripts/collect_all_nodes.sh heat-admin@$NODE:~/; done
+            for NODE in $(openstack server list -f value -c Networks --name compute | cut -d= -f2); do echo "=== $NODE ===" ; scp -o StrictHostKeyChecking=no -q /tmp/overcloud_debug_scripts/collect_compute_logs.sh heat-admin@$NODE:~/; done
+            for NODE in $(openstack server list -f value -c Networks --name computeavrs | cut -d= -f2); do echo "=== $NODE ===" ; scp -o StrictHostKeyChecking=no -q /tmp/overcloud_debug_scripts/collect_compute_avrs_logs.sh heat-admin@$NODE:~/; done
 
             echo "Collecting logs from all nodes"
             for NODE in $(openstack server list -f value -c Networks | cut -d= -f2); do echo "=== $NODE ===" ; ssh -o StrictHostKeyChecking=no -q heat-admin@$NODE ./collect_all_nodes.sh; done > /tmp/overcloud_failed_logs/collect_all.logs
