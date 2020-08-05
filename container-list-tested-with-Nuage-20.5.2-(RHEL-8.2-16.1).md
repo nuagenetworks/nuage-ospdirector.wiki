@@ -1,3 +1,4 @@
+```
 ContainerCinderApiImage: 192.168.200.1:8787/overcloud/rhosp-rhel8/openstack-cinder-api:16.1-43
 ContainerCinderConfigImage: 192.168.200.1:8787/overcloud/rhosp-rhel8/openstack-cinder-api:16.1-43
 ContainerCinderSchedulerImage: 192.168.200.1:8787/overcloud/rhosp-rhel8/openstack-cinder-scheduler:16.1-43
@@ -58,3 +59,4 @@ ContainerSwiftConfigImage: 192.168.200.1:8787/overcloud/rhosp-rhel8/openstack-sw
 ContainerSwiftContainerImage: 192.168.200.1:8787/overcloud/rhosp-rhel8/openstack-swift-container:16.1-45
 ContainerSwiftObjectImage: 192.168.200.1:8787/overcloud/rhosp-rhel8/openstack-swift-object:16.1-45
 ContainerSwiftProxyImage: 192.168.200.1:8787/overcloud/rhosp-rhel8/openstack-swift-proxy-server:16.1-44
+```
