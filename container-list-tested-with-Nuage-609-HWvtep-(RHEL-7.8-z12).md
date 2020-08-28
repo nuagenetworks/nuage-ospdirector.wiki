@@ -1,3 +1,4 @@
+```
 parameter_defaults:
   DockerAodhApiImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-123
   DockerAodhConfigImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-123
@@ -71,3 +72,4 @@ parameter_defaults:
   DockerSwiftContainerImage: registry.access.redhat.com/rhosp13/openstack-swift-container:13.0-124
   DockerSwiftObjectImage: registry.access.redhat.com/rhosp13/openstack-swift-object:13.0-120
   DockerSwiftProxyImage: registry.access.redhat.com/rhosp13/openstack-swift-proxy-server:13.0-123
+```
