@@ -1,3 +1,4 @@
+```
 parameter_defaults:
   DockerAodhApiImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-123
   DockerAodhConfigImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-123
@@ -83,3 +84,4 @@ parameter_defaults:
   DockerHorizonImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-horizon-6-0-10:latest
   DockerNeutronApiImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-neutron-server-6-0-10:latest
   DockerNeutronConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-neutron-server-6-0-10:latest
+```
