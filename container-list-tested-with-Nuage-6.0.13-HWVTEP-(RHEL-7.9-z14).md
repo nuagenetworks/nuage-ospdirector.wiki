@@ -1,6 +1,5 @@
 ```
 parameter_defaults:
-parameter_defaults:
   DockerAodhApiImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-133.1611806045
   DockerAodhConfigImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-133.1611806045
   DockerAodhEvaluatorImage: registry.access.redhat.com/rhosp13/openstack-aodh-evaluator:13.0-133.1611806031
