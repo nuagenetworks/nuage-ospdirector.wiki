@@ -1,7 +1,5 @@
 ```
 $ sudo yum list installed
-Loaded plugins: search-disabled-repos, versionlock
-Excluding 1 update due to versionlock (use "yum versionlock status" to show it)
 Installed Packages
 GitPython.noarch                                                                                 1.0.1-5.el7ost                                                                    @rhel-7-server-openstack-13-rpms
 MySQL-python.x86_64                                                                              1.2.5-1.el7                                                                       @rhel-7-server-rpms             
