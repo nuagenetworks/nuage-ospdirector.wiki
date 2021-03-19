@@ -1,5 +1,4 @@
 ```
-```
 ContainerCinderApiImage: undercloud.ctlplane.localdomain:8787/rhosp-rhel8/openstack-cinder-api:16.1
 ContainerCinderConfigImage: undercloud.ctlplane.localdomain:8787/rhosp-rhel8/openstack-cinder-api:16.1
 ContainerCinderSchedulerImage: undercloud.ctlplane.localdomain:8787/rhosp-rhel8/openstack-cinder-scheduler:16.1
@@ -64,5 +63,4 @@ ContainerSwiftProxyImage: undercloud.ctlplane.localdomain:8787/rhosp-rhel8/opens
 ContainerNovaComputeAvrsImage: undercloud.ctlplane.localdomain:8787/nuagenetworks/rhosp16-openstack-nova-compute-20-10-3:16.1-2
 ContainerNovaLibvirtAvrsConfigImage: undercloud.ctlplane.localdomain:8787/nuagenetworks/rhosp16-openstack-nova-compute-20-10-3:16.1-2
 ContainerNeutronFastpathImage: undercloud.ctlplane.localdomain:8787/nuagenetworks/rhosp16-openstack-neutron-openvswitch-agent-20-10-3:16.1-2
-```
 ```
