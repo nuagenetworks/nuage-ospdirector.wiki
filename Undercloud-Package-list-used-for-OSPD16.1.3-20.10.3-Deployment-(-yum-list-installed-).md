@@ -1,9 +1,5 @@
 ```
 $ yum list installed
-2021-03-22 11:36:11,053 [ERROR] yum:542825:MainThread @logutil.py:194 - [Errno 13] Permission denied: '/var/log/rhsm/rhsm.log' - Further logging output will be written to stderr
-Not root, Subscription Management repositories not updated
-/usr/lib/python3.6/site-packages/dateutil/parser/_parser.py:70: UnicodeWarning: decode() called on unicode string, see https://bugzilla.redhat.com/show_bug.cgi?id=1693751
-  instream = instream.decode()
 
 Installed Packages
 NetworkManager.x86_64                                                                  1:1.22.8-7.el8_2                                                             @rhel-8-for-x86_64-baseos-eus-rpms             
