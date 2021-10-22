@@ -1,0 +1,90 @@
+```
+
+parameter_defaults:
+  DockerAodhApiImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-152.1634206877
+  DockerAodhConfigImage: registry.access.redhat.com/rhosp13/openstack-aodh-api:13.0-152.1634206877
+  DockerAodhEvaluatorImage: registry.access.redhat.com/rhosp13/openstack-aodh-evaluator:13.0-152.1634206874
+  DockerAodhListenerImage: registry.access.redhat.com/rhosp13/openstack-aodh-listener:13.0-151.1634206872
+  DockerAodhNotifierImage: registry.access.redhat.com/rhosp13/openstack-aodh-notifier:13.0-154.1634206868
+  DockerCeilometerCentralImage: registry.access.redhat.com/rhosp13/openstack-ceilometer-central:13.0-149
+  DockerCeilometerComputeImage: registry.access.redhat.com/rhosp13/openstack-ceilometer-compute:13.0-151
+  DockerCeilometerConfigImage: registry.access.redhat.com/rhosp13/openstack-ceilometer-central:13.0-149
+  DockerCeilometerNotificationImage: registry.access.redhat.com/rhosp13/openstack-ceilometer-notification:13.0-153
+  DockerCinderApiImage: registry.access.redhat.com/rhosp13/openstack-cinder-api:13.0-158.1634206359
+  DockerCinderConfigImage: registry.access.redhat.com/rhosp13/openstack-cinder-api:13.0-158.1634206359
+  DockerCinderSchedulerImage: registry.access.redhat.com/rhosp13/openstack-cinder-scheduler:13.0-159
+  DockerCinderVolumeImage: registry.access.redhat.com/rhosp13/openstack-cinder-volume:13.0-159
+  DockerClustercheckConfigImage: registry.access.redhat.com/rhosp13/openstack-mariadb:13.0-158
+  DockerClustercheckImage: registry.access.redhat.com/rhosp13/openstack-mariadb:13.0-158
+  DockerCrondConfigImage: registry.access.redhat.com/rhosp13/openstack-cron:13.0-165
+  DockerCrondImage: registry.access.redhat.com/rhosp13/openstack-cron:13.0-165
+  DockerGlanceApiConfigImage: registry.access.redhat.com/rhosp13/openstack-glance-api:13.0-155.1634206338
+  DockerGlanceApiImage: registry.access.redhat.com/rhosp13/openstack-glance-api:13.0-155.1634206338
+  DockerGnocchiApiImage: registry.access.redhat.com/rhosp13/openstack-gnocchi-api:13.0-155.1634207010
+  DockerGnocchiConfigImage: registry.access.redhat.com/rhosp13/openstack-gnocchi-api:13.0-155.1634207010
+  DockerGnocchiMetricdImage: registry.access.redhat.com/rhosp13/openstack-gnocchi-metricd:13.0-154.1634207003
+  DockerGnocchiStatsdImage: registry.access.redhat.com/rhosp13/openstack-gnocchi-statsd:13.0-154.1634207000
+  DockerHAProxyConfigImage: registry.access.redhat.com/rhosp13/openstack-haproxy:13.0-162
+  DockerHAProxyImage: registry.access.redhat.com/rhosp13/openstack-haproxy:13.0-162
+  DockerHeatApiCfnConfigImage: registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:13.0-150.1634206762
+  DockerHeatApiCfnImage: registry.access.redhat.com/rhosp13/openstack-heat-api-cfn:13.0-150.1634206762
+  DockerHeatApiConfigImage: registry.access.redhat.com/rhosp13/openstack-heat-api:13.0-151.1634206759
+  DockerHeatApiImage: registry.access.redhat.com/rhosp13/openstack-heat-api:13.0-151.1634206759
+  DockerHeatConfigImage: registry.access.redhat.com/rhosp13/openstack-heat-api:13.0-151.1634206759
+  DockerHeatEngineImage: registry.access.redhat.com/rhosp13/openstack-heat-engine:13.0-149.1634206756
+  DockerHorizonConfigImage: registry.access.redhat.com/rhosp13/openstack-horizon:13.0-160.1634206944
+  DockerHorizonImage: registry.access.redhat.com/rhosp13/openstack-horizon:13.0-160.1634206944
+  DockerIscsidConfigImage: registry.access.redhat.com/rhosp13/openstack-iscsid:13.0-157
+  DockerIscsidImage: registry.access.redhat.com/rhosp13/openstack-iscsid:13.0-157
+  DockerKeystoneConfigImage: registry.access.redhat.com/rhosp13/openstack-keystone:13.0-150.1634206781
+  DockerKeystoneImage: registry.access.redhat.com/rhosp13/openstack-keystone:13.0-150.1634206781
+  DockerMemcachedConfigImage: registry.access.redhat.com/rhosp13/openstack-memcached:13.0-158
+  DockerMemcachedImage: registry.access.redhat.com/rhosp13/openstack-memcached:13.0-158
+  DockerMysqlClientConfigImage: registry.access.redhat.com/rhosp13/openstack-mariadb:13.0-158
+  DockerMysqlConfigImage: registry.access.redhat.com/rhosp13/openstack-mariadb:13.0-158
+  DockerMysqlImage: registry.access.redhat.com/rhosp13/openstack-mariadb:13.0-158
+  DockerNeutronApiImage: registry.access.redhat.com/rhosp13/openstack-neutron-server:13.0-160.1634206262
+  DockerNeutronConfigImage: registry.access.redhat.com/rhosp13/openstack-neutron-server:13.0-160.1634206262
+  DockerNeutronDHCPImage: registry.access.redhat.com/rhosp13/openstack-neutron-dhcp-agent:13.0-160
+  DockerNeutronL3AgentImage: registry.access.redhat.com/rhosp13/openstack-neutron-l3-agent:13.0-160
+  DockerNeutronMetadataImage: registry.access.redhat.com/rhosp13/openstack-neutron-metadata-agent:13.0-161
+  DockerNeutronSriovImage: registry.access.redhat.com/rhosp13/openstack-neutron-sriov-agent:13.0-158
+  DockerNovaApiImage: registry.access.redhat.com/rhosp13/openstack-nova-api:13.0-160.1634206318
+  DockerNovaComputeImage: registry.access.redhat.com/rhosp13/openstack-nova-compute:13.0-184.1634055391
+  DockerNovaConductorImage: registry.access.redhat.com/rhosp13/openstack-nova-conductor:13.0-159
+  DockerNovaConfigImage: registry.access.redhat.com/rhosp13/openstack-nova-api:13.0-160.1634206318
+  DockerNovaConsoleauthImage: registry.access.redhat.com/rhosp13/openstack-nova-consoleauth:13.0-158
+  DockerNovaLibvirtConfigImage: registry.access.redhat.com/rhosp13/openstack-nova-compute:13.0-184.1634055391
+  DockerNovaLibvirtImage: registry.access.redhat.com/rhosp13/openstack-nova-libvirt:13.0-194.1634055380
+  DockerNovaMetadataImage: registry.access.redhat.com/rhosp13/openstack-nova-api:13.0-160.1634206318
+  DockerNovaPlacementConfigImage: registry.access.redhat.com/rhosp13/openstack-nova-placement-api:13.0-159.1634206311
+  DockerNovaPlacementImage: registry.access.redhat.com/rhosp13/openstack-nova-placement-api:13.0-159.1634206311
+  DockerNovaSchedulerImage: registry.access.redhat.com/rhosp13/openstack-nova-scheduler:13.0-160
+  DockerNovaVncProxyImage: registry.access.redhat.com/rhosp13/openstack-nova-novncproxy:13.0-161
+  DockerOpenvswitchImage: registry.access.redhat.com/rhosp13/openstack-neutron-openvswitch-agent:13.0-160
+  DockerPankoApiImage: registry.access.redhat.com/rhosp13/openstack-panko-api:13.0-152.1634206773
+  DockerPankoConfigImage: registry.access.redhat.com/rhosp13/openstack-panko-api:13.0-152.1634206773
+  DockerRabbitmqConfigImage: registry.access.redhat.com/rhosp13/openstack-rabbitmq:13.0-160
+  DockerRabbitmqImage: registry.access.redhat.com/rhosp13/openstack-rabbitmq:13.0-160
+  DockerRedisConfigImage: registry.access.redhat.com/rhosp13/openstack-redis:13.0-160
+  DockerRedisImage: registry.access.redhat.com/rhosp13/openstack-redis:13.0-160
+  DockerSwiftAccountImage: registry.access.redhat.com/rhosp13/openstack-swift-account:13.0-150
+  DockerSwiftConfigImage: registry.access.redhat.com/rhosp13/openstack-swift-proxy-server:13.0-152.1634206304
+  DockerSwiftContainerImage: registry.access.redhat.com/rhosp13/openstack-swift-container:13.0-153
+  DockerSwiftObjectImage: registry.access.redhat.com/rhosp13/openstack-swift-object:13.0-149
+  DockerSwiftProxyImage: registry.access.redhat.com/rhosp13/openstack-swift-proxy-server:13.0-152.1634206304
+
+parameter_defaults:
+  DockerHeatApiCfnConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-cfn-6-0-19:13.0-1
+  DockerHeatApiCfnImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-cfn-6-0-19:13.0-1
+  DockerHeatApiConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-1
+  DockerHeatApiImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-1
+  DockerHeatConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-1
+  DockerHeatEngineImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-engine-6-0-19:13.0-1
+  DockerHorizonConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-horizon-6-0-19:13.0-1
+  DockerHorizonImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-horizon-6-0-19:13.0-1
+  DockerNeutronApiImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-neutron-server-6-0-19:13.0-1
+  DockerNeutronConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-neutron-server-6-0-19:13.0-1
+
+  
+```
