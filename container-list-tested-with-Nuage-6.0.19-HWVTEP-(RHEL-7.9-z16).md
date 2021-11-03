@@ -75,16 +75,16 @@ parameter_defaults:
   DockerSwiftProxyImage: registry.access.redhat.com/rhosp13/openstack-swift-proxy-server:13.0-152.1634206304
 
 parameter_defaults:
-  DockerHeatApiCfnConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-cfn-6-0-19:13.0-1
-  DockerHeatApiCfnImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-cfn-6-0-19:13.0-1
-  DockerHeatApiConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-1
-  DockerHeatApiImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-1
-  DockerHeatConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-1
-  DockerHeatEngineImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-engine-6-0-19:13.0-1
-  DockerHorizonConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-horizon-6-0-19:13.0-1
-  DockerHorizonImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-horizon-6-0-19:13.0-1
-  DockerNeutronApiImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-neutron-server-6-0-19:13.0-1
-  DockerNeutronConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-neutron-server-6-0-19:13.0-1
+  DockerHeatApiCfnConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-cfn-6-0-19:13.0-2
+  DockerHeatApiCfnImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-cfn-6-0-19:13.0-2
+  DockerHeatApiConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-2
+  DockerHeatApiImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-2
+  DockerHeatConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-api-6-0-19:13.0-2
+  DockerHeatEngineImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-heat-engine-6-0-19:13.0-2
+  DockerHorizonConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-horizon-6-0-19:13.0-2
+  DockerHorizonImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-horizon-6-0-19:13.0-2
+  DockerNeutronApiImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-neutron-server-6-0-19:13.0-2
+  DockerNeutronConfigImage: registry.connect.redhat.com/nuagenetworks/rhosp13-openstack-neutron-server-6-0-19:13.0-2
 
   
 ```
