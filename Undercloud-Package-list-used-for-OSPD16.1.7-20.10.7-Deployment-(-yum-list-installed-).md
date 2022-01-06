@@ -1,3 +1,4 @@
+```
 # yum list installed
 
 Updating Subscription Management repositories.
@@ -970,3 +971,4 @@ yum-utils.noarch                                          4.0.12-4.el8_2        
 zip.x86_64                                                3.0-23.el8                                       @rhel-8-for-x86_64-baseos-eus-rpms    
 zlib.x86_64                                               1.2.11-16.2.el8_2                                @rhel-8-for-x86_64-baseos-eus-rpms    
 zstd.x86_64                                               1.4.2-2.el8                                      @rhel-8-for-x86_64-appstream-eus-rpms 
+```
